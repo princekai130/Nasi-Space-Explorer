@@ -1,9 +1,9 @@
-<x-app-layout>
-<h1>{{ $planet->name }}</h1>
+<h1>{{ $apiPlanet['name'] }}</h1>
 
-<img src="{{ $planet->image }}" width="400">
+<p>Gravity: {{ $apiPlanet['gravity'] }}</p>
 
-<p>{{ $planet->description }}</p>
-
-<a href="/planets">Back</a>
-</x-app-layout>
+@if($localPlanet)
+    <hr>
+    <h3>About This Planet</h3>
+    <p>{{ $localPlanet->description }}</p>
+@endif

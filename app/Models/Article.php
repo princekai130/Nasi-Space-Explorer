@@ -2,14 +2,23 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Article extends Model
 {
+    use HasFactory;
+
+    protected $table = 'articles'; // ⬅️ TAMBAHKAN INI (WAJIB)
+
     protected $fillable = [
-    'title',
-    'content',
-    'image'
+        'topic',
+        'category',
+        'title',
+        'content',
+        'image',
+        'source'
     ];
+
 
 }

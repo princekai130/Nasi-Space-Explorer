@@ -27,31 +27,46 @@
         }
 
         /* NEBULA CLOUD (Dibuat Lebih Jelas & Berwarna Sesuai Gambar) */
-        .nebula-vibrant {
+        .cosmic-backdrop {
             position: fixed;
-            top: 15%;
-            left: 5%;
-            width: 90vw;
-            height: 70vh;
-            /* Campuran warna Cyan dan Ungu yang tajam */
-            background: 
-                radial-gradient(circle at 30% 50%, rgba(6, 182, 212, 0.2) 0%, transparent 50%),
-                radial-gradient(circle at 70% 50%, rgba(139, 92, 246, 0.15) 0%, transparent 60%);
-            filter: blur(80px);
+            inset: 0;
             z-index: 1;
             pointer-events: none;
-            opacity: 0.8;
+            overflow: hidden;
         }
 
+        /* NEBULA BACKDROP */
+        .cosmic-nebula {
+            position: absolute;
+            inset: -20%;
+            background:
+                radial-gradient(circle at 30% 40%, rgba(56, 189, 248, 0.35), transparent 55%),
+                radial-gradient(circle at 70% 50%, rgba(168, 85, 247, 0.25), transparent 60%),
+                radial-gradient(circle at 50% 70%, rgba(34, 211, 238, 0.2), transparent 60%);
+            filter: blur(120px);
+            opacity: 0.8;
+            transition: opacity 0.5s ease;
+        }
+            
+
         /* FIXED SATURN (Tepat di Belakang Teks) */
-        .fixed-planet-backdrop {
-            position: fixed;
-            top: 5%; /* Sedikit ke atas sesuai gambar */
-            left: -10%; /* Muncul sebagian dari kiri */
-            width: 65vw;
-            height: 65vw;
-            z-index: 2;
-            pointer-events: none;
+        .cosmic-saturn {
+            position: absolute;
+            top: 50%;
+            left: -8%;
+            transform: translateY(-50%);
+            width: 70vw;
+            max-width: 900px;
+            opacity: 0.85;
+            filter: saturate(0.9) brightness(0.9);
+            transition: filter 0.5s ease, opacity 0.5s ease;
+        }
+        
+        .cosmic-saturn img {
+            width: 100%;
+            height: auto;
+            mask-image: linear-gradient(to right, black 45%, transparent 95%);
+            -webkit-mask-image: linear-gradient(to right, black 45%, transparent 95%);
         }
 
         .text-outline {
@@ -83,6 +98,19 @@
     <div class="relative text-[var(--text-main)] font-sans overflow-x-hidden transition-colors duration-500">
         
         <div class="stars-container" id="starfield"></div>
+
+        <div class="cosmic-backdrop">
+            <div class="cosmic-nebula"></div>
+
+            <div class="cosmic-saturn">
+                <img
+                    src="https://i.imgur.com/8m4Yv8q.png"
+                    alt="Saturnus"
+                    class="grayscale dark:grayscale-0"
+                >
+            </div>
+        </div>
+
         <div class="nebula-vibrant"></div>
         
         <div class="fixed-planet-backdrop">

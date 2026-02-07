@@ -32,8 +32,8 @@ Route::middleware('auth')->group(function () {
     // Dashboard & Profile
     Route::get('/dashboard', fn () => view('dashboard'))->name('dashboard');
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
-    Route::patch('/profile', [ProfileController::class, 'update']);
-    Route::delete('/profile', [ProfileController::class, 'destroy']);
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
     // NASA APOD
     Route::get('/apod', [ApodController::class, 'index']);
@@ -73,12 +73,12 @@ Route::middleware('auth')->group(function () {
 |--------------------------------------------------------------------------
 */
 Route::middleware(['auth', 'isAdmin'])->group(function () {
+     Route::resource('/admin/articles', ArticleController::class);
 
     Route::get('/admin/dashboard', [DashboardController::class, 'index']);
 
     // CRUD Lokal (Admin)
     Route::resource('/admin/planets', PlanetController::class);
-    Route::resource('/admin/articles', ArticleController::class);
 });
 
 require __DIR__.'/auth.php';
