@@ -19,7 +19,7 @@
                     <div class="max-w-4xl mx-auto px-8">
                         <div class="flex items-center gap-4 mb-6">
                             <span class="px-4 py-1.5 bg-[var(--text-main)] text-[var(--bg-primary)] text-[9px] font-black uppercase tracking-[0.3em] rounded-full shadow-lg">
-                                Chronicle_Log
+                                Catatan Kronik
                             </span>
                             <div class="h-px w-12 bg-[var(--border-color)]"></div>
                             <span class="text-[10px] font-mono text-[var(--text-muted)] uppercase tracking-widest italic">
@@ -65,11 +65,11 @@
 
                 <div class="mt-32 flex flex-col md:flex-row items-center justify-between gap-10 pt-12 border-t border-[var(--border-color)]">
                     <a href="/articles" class="group flex items-center gap-4 text-[10px] font-black uppercase tracking-[0.5em] text-[var(--text-muted)] hover:text-[var(--text-main)] transition-all">
-                        <span class="transition-transform group-hover:-translate-x-2">←</span> Return to Archives
+                        <span class="transition-transform group-hover:-translate-x-2">←</span> Kembali
                     </a>
                     
                     <button onclick="window.print()" class="px-10 py-4 bg-[var(--bg-secondary)] border border-[var(--border-color)] rounded-xl text-[9px] font-black uppercase tracking-[0.4em] hover:bg-[var(--text-main)] hover:text-[var(--bg-primary)] transition-all active:scale-95 shadow-sm">
-                        Request_Physical_Log
+                        Buat PDF
                     </button>
                 </div>
             </div>

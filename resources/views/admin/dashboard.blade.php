@@ -5,19 +5,19 @@
             <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
                 <div class="flex items-center gap-3">
                     <div class="w-2 h-2 rounded-full bg-cyan-500 animate-pulse shadow-[0_0_10px_rgba(6,182,212,0.5)]"></div>
-                    <span class="text-[10px] font-black uppercase tracking-[0.3em] text-cyan-500">System_Status: Operational</span>
+                    <span class="text-[10px] font-black uppercase tracking-[0.3em] text-cyan-500">Status_Sistem: Operasional</span>
                 </div>
                 <div class="text-[9px] font-mono text-[var(--text-muted)] uppercase tracking-widest">
-                    Auth_Level: 01 // Core_v4.2.0
+                    Level_Otoritas: 01 // Inti_v4.2.0
                 </div>
             </div>
         </div>
 
         <div class="max-w-7xl mx-auto px-6 pt-16">
             <div class="mb-16">
-                <h4 class="text-[var(--text-muted)] font-black text-[10px] tracking-[0.8em] uppercase mb-3">Central_Authority</h4>
+                <h4 class="text-[var(--text-muted)] font-black text-[10px] tracking-[0.8em] uppercase mb-3">Otoritas_Pusat</h4>
                 <h1 class="text-5xl md:text-7xl font-black tracking-tighter uppercase italic italic-adaptive transition-all">
-                    Admin <span class="text-[var(--text-main)]">Console</span>
+                    Konsol <span class="text-[var(--text-main)]">Admin</span>
                 </h1>
             </div>
 
@@ -26,12 +26,12 @@
                 <div class="md:col-span-8 bg-[var(--bg-secondary)] border border-[var(--border-color)] rounded-[3rem] p-12 relative overflow-hidden group hover:border-cyan-500/50 transition-all duration-700 shadow-sm hover:shadow-2xl">
                     <div class="relative z-10 flex flex-col h-full justify-between">
                         <div>
-                            <p class="text-[10px] font-black uppercase tracking-[0.4em] text-cyan-500 mb-8">Active_Personnel_Network</p>
-                            <h3 class="text-slate-400 dark:text-white/40 uppercase font-mono text-[9px] tracking-widest mb-2 italic">Global Registered Units</h3>
+                            <p class="text-[10px] font-black uppercase tracking-[0.4em] text-cyan-500 mb-8">Jaringan_Personel_Aktif</p>
+                            <h3 class="text-slate-400 dark:text-white/40 uppercase font-mono text-[9px] tracking-widest mb-2 italic">Unit Terdaftar Global</h3>
                             <p class="text-7xl md:text-9xl font-black text-[var(--text-main)] italic tracking-tighter leading-none">{{ $userCount }}</p>
                         </div>
                         <div class="mt-12 flex items-center gap-4">
-                            <span class="text-emerald-500 font-mono text-[10px] font-black uppercase bg-emerald-500/10 px-3 py-1 rounded">+12.4% Net_Growth</span>
+                            <span class="text-emerald-500 font-mono text-[10px] font-black uppercase bg-emerald-500/10 px-3 py-1 rounded">+12.4% Pertumbuhan_Neto</span>
                             <div class="h-px flex-1 bg-[var(--border-color)]"></div>
                         </div>
                     </div>
@@ -43,8 +43,8 @@
                 </div>
 
                 <div class="md:col-span-4 grid grid-cols-1 gap-6">
-                    <div class="bg-[var(--bg-secondary)] border border-[var(--border-color)] rounded-[2.5rem] p-8 hover:bg-[var(--bg-primary)] transition-all group">
-                        <p class="text-[9px] font-black uppercase tracking-[0.3em] text-[var(--text-muted)] mb-4">Mapped_Planets</p>
+                    <div class="bg-[var(--bg-secondary)] border border-[var(--border-color)] rounded-[2.5rem] p-8 hover:bg-[var(--bg-primary)] transition-all group shadow-sm hover:shadow-xl">
+                        <p class="text-[9px] font-black uppercase tracking-[0.3em] text-[var(--text-muted)] mb-4">Planet_Terpetakan</p>
                         <div class="flex items-end justify-between">
                             <p class="text-5xl font-black italic tracking-tighter text-[var(--text-main)]">{{ $planetCount }}</p>
                             <div class="p-3 rounded-2xl bg-cyan-500/10 text-cyan-500">
@@ -52,8 +52,8 @@
                             </div>
                         </div>
                     </div>
-                    <div class="bg-[var(--bg-secondary)] border border-[var(--border-color)] rounded-[2.5rem] p-8 hover:bg-[var(--bg-primary)] transition-all group">
-                        <p class="text-[9px] font-black uppercase tracking-[0.3em] text-[var(--text-muted)] mb-4">Chronicle_Logs</p>
+                    <div class="bg-[var(--bg-secondary)] border border-[var(--border-color)] rounded-[2.5rem] p-8 hover:bg-[var(--bg-primary)] transition-all group shadow-sm hover:shadow-xl">
+                        <p class="text-[9px] font-black uppercase tracking-[0.3em] text-[var(--text-muted)] mb-4">Log_Kronikel</p>
                         <div class="flex items-end justify-between">
                             <p class="text-5xl font-black italic tracking-tighter text-[var(--text-main)]">{{ $articleCount }}</p>
                             <div class="p-3 rounded-2xl bg-purple-500/10 text-purple-500">
@@ -63,7 +63,7 @@
                     </div>
                 </div>
 
-                <div class="md:col-span-12 bg-[var(--bg-secondary)] border border-[var(--border-color)] rounded-[3rem] p-10 flex flex-col md:flex-row items-center justify-between group hover:border-[var(--text-muted)] transition-all">
+                <div class="md:col-span-12 bg-[var(--bg-secondary)] border border-[var(--border-color)] rounded-[3rem] p-10 flex flex-col md:flex-row items-center justify-between group hover:border-cyan-500/30 transition-all shadow-sm">
                     <div class="flex items-center gap-10">
                         <div class="p-6 bg-red-500/10 rounded-[2rem] text-red-500 group-hover:scale-110 transition-transform">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -71,34 +71,22 @@
                             </svg>
                         </div>
                         <div class="space-y-1">
-                            <p class="text-[10px] font-black uppercase tracking-[0.4em] text-[var(--text-muted)]">Global_User_Discoveries</p>
-                            <p class="text-5xl font-black text-[var(--text-main)] italic tracking-tighter">{{ $favoriteCount }} <span class="text-xs not-italic font-mono opacity-30 ml-2">DATA_POINTS_COLLECTED</span></p>
+                            <p class="text-[10px] font-black uppercase tracking-[0.4em] text-[var(--text-muted)]">Penemuan_Pengguna_Global</p>
+                            <p class="text-5xl font-black text-[var(--text-main)] italic tracking-tighter">
+                                {{ $favoriteCount }} 
+                                <span class="text-xs not-italic font-mono opacity-30 ml-2 uppercase">Titik_Data_Terkumpul</span>
+                            </p>
                         </div>
                     </div>
                     <div class="hidden lg:block h-20 w-px bg-[var(--border-color)] mx-10"></div>
                     <div class="text-right hidden md:block">
-                        <span class="text-[10px] font-mono text-[var(--text-muted)] uppercase tracking-[0.2em] leading-relaxed">Storage_Status: Optimal<br>Redundancy: Active</span>
+                        <span class="text-[10px] font-mono text-[var(--text-muted)] uppercase tracking-[0.2em] leading-relaxed">
+                            Status_Penyimpanan: Optimal<br>Redundansi: Aktif
+                        </span>
                     </div>
                 </div>
 
             </div>
-
-            <div class="mt-16 pt-10 border-t border-[var(--border-color)]">
-                <h3 class="text-[10px] font-black uppercase tracking-[0.5em] mb-10 text-center opacity-40">System_Command_Center</h3>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                     <button class="group flex items-center justify-between p-8 bg-[var(--text-main)] text-[var(--bg-primary)] rounded-[2rem] hover:bg-cyan-500 hover:text-black transition-all duration-500 shadow-xl active:scale-95">
-                        <span class="font-black uppercase tracking-[0.3em] text-xs">Personnel_Control</span>
-                        <span class="group-hover:translate-x-2 transition-transform">→</span>
-                     </button>
-                     <button class="group flex items-center justify-between p-8 bg-[var(--bg-secondary)] border border-[var(--border-color)] rounded-[2rem] hover:bg-[var(--text-main)] hover:text-[var(--bg-primary)] transition-all duration-500 active:scale-95">
-                        <span class="font-black uppercase tracking-[0.3em] text-xs">Configure_Logs</span>
-                        <span class="group-hover:translate-x-2 transition-transform">→</span>
-                     </button>
-                     <button class="group flex items-center justify-between p-8 bg-[var(--bg-secondary)] border border-[var(--border-color)] rounded-[2rem] hover:bg-[var(--text-main)] hover:text-[var(--bg-primary)] transition-all duration-500 active:scale-95">
-                        <span class="font-black uppercase tracking-[0.3em] text-xs">Core_Maintenance</span>
-                        <span class="group-hover:translate-x-2 transition-transform">→</span>
-                     </button>
-                </div>
             </div>
         </div>
     </div>

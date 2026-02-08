@@ -4,14 +4,14 @@
         <div class="relative py-16 overflow-hidden border-b border-[var(--border-color)] bg-[var(--bg-primary)]">
             <div class="max-w-5xl mx-auto px-6 flex flex-col md:flex-row justify-between items-end gap-8 relative z-10">
                 <div class="space-y-3 text-center md:text-left">
-                    <h4 class="text-cyan-500 font-black text-[10px] tracking-[0.8em] uppercase animate-fade-in">Automatic_Data_Synthesis</h4>
+                    <h4 class="text-cyan-500 font-black text-[10px] tracking-[0.8em] uppercase animate-fade-in">Sintesis_Data_Otomatis</h4>
                     <h1 class="text-5xl md:text-6xl font-black tracking-tighter uppercase italic italic-adaptive transition-all">
-                        Add <span class="text-[var(--text-main)]">Article</span>
+                        Tambah <span class="text-[var(--text-main)]">Kronikel</span>
                     </h1>
                 </div>
                 <div class="hidden md:block">
                     <span class="text-[9px] font-mono text-cyan-500/60 uppercase tracking-[0.2em] border border-cyan-500/20 px-4 py-2 rounded-full animate-pulse">
-                        Uplinking_to_Archive...
+                        Menghubungkan_ke_Arsip...
                     </span>
                 </div>
             </div>
@@ -20,7 +20,7 @@
 
         <div class="max-w-4xl mx-auto px-6 py-12 relative z-10">
             
-            {{-- REFINED STATUS MESSAGES --}}
+            {{-- PESAN STATUS ADAPTIF --}}
             @if (session('success'))
                 <div class="mb-10 flex items-center gap-4 rounded-2xl border border-emerald-500/20 bg-emerald-500/5 p-6 text-emerald-500 transition-all animate-fade-in">
                     <span class="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-500/10 text-xs">✓</span>
@@ -31,7 +31,7 @@
             @if ($errors->any())
                 <div class="mb-10 rounded-2xl border border-red-500/20 bg-red-500/5 p-8 text-red-500 transition-all animate-fade-in">
                     <div class="flex items-center gap-3 mb-4">
-                        <span class="text-[10px] font-black uppercase tracking-[0.3em]">Critical_Error_Detected</span>
+                        <span class="text-[10px] font-black uppercase tracking-[0.3em]">Kesalahan_Kritis_Terdeteksi</span>
                     </div>
                     <ul class="space-y-2">
                         @foreach ($errors->all() as $error)
@@ -41,18 +41,18 @@
                 </div>
             @endif
 
-            {{-- MAIN COMMAND FORM --}}
+            {{-- FORMULIR KOMANDO UTAMA --}}
             <form action="/admin/articles" method="POST" class="space-y-12">
                 @csrf
 
                 <div class="group space-y-6">
                     <div class="flex items-center gap-4">
                         <span class="text-[10px] font-black uppercase tracking-[0.3em] text-cyan-500">01.</span>
-                        <label class="text-[10px] font-black uppercase tracking-[0.4em] text-[var(--text-muted)] group-focus-within:text-[var(--text-main)] transition-colors">Target_Subject_Topic</label>
+                        <label class="text-[10px] font-black uppercase tracking-[0.4em] text-[var(--text-muted)] group-focus-within:text-[var(--text-main)] transition-colors">Topik</label>
                     </div>
                     
                     <div class="relative">
-                        <input type="text" name="topic" required placeholder="Ex: Sagittarius A*"
+                        <input type="text" name="topic" required placeholder="Contoh: Lubang Hitam"
                                class="w-full bg-[var(--bg-secondary)] border border-[var(--border-color)] rounded-2xl px-8 py-6 text-2xl font-black italic tracking-tighter uppercase focus:ring-1 focus:ring-cyan-500 focus:border-cyan-500 transition-all placeholder:opacity-10 outline-none">
                     </div>
                 </div>
@@ -60,20 +60,20 @@
                 <div class="group space-y-6">
                     <div class="flex items-center gap-4">
                         <span class="text-[10px] font-black uppercase tracking-[0.3em] text-cyan-500">02.</span>
-                        <label class="text-[10px] font-black uppercase tracking-[0.4em] text-[var(--text-muted)] group-focus-within:text-[var(--text-main)] transition-colors">Intel_Category_Classification</label>
+                        <label class="text-[10px] font-black uppercase tracking-[0.4em] text-[var(--text-muted)] group-focus-within:text-[var(--text-main)] transition-colors">Kategori</label>
                     </div>
                     
                     <div class="relative">
                         <select name="category" required
                                 class="w-full bg-[var(--bg-secondary)] border border-[var(--border-color)] rounded-2xl px-8 py-6 text-sm font-bold uppercase tracking-[0.2em] appearance-none focus:ring-1 focus:ring-cyan-500 focus:border-cyan-500 transition-all outline-none cursor-pointer">
                             <option value="planet">Planet</option>
-                            <option value="blackhole">Black Hole</option>
+                            <option value="blackhole">Lubang Hitam</option>
                             <option value="nebula">Nebula</option>
-                            <option value="galaxy">Galaxy</option>
+                            <option value="galaxy">Galaksi</option>
                             <option value="asteroid">Asteroid</option>
                             <option value="concept">Konsep Astronomi</option>
                         </select>
-                        <div class="absolute right-8 top-1/2 -translate-y-1/2 pointer-events-none opacity-40">
+                        <div class="absolute right-8 top-1/2 -translate-y-1/2 pointer-events-none opacity-40 text-cyan-500">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
                             </svg>
@@ -87,12 +87,12 @@
 
                 <div class="pt-12 flex flex-col md:flex-row items-center justify-between gap-8 border-t border-[var(--border-color)]">
                     <a href="/admin/articles" class="text-[10px] font-black uppercase tracking-[0.5em] text-[var(--text-muted)] hover:text-[var(--text-main)] transition-all flex items-center gap-3 group">
-                        <span class="group-hover:-translate-x-2 transition-transform">←</span> Discard_Request
+                        <span class="group-hover:-translate-x-2 transition-transform">←</span> Kembali
                     </a>
                     
-                    <button type="submit" class="w-full md:w-auto px-16 py-6 bg-[var(--text-main)] text-[var(--bg-primary)] font-black uppercase tracking-[0.5em] text-[10px] rounded-full hover:bg-cyan-500 hover:text-black transition-all duration-500 shadow-2xl active:scale-95 group">
+                    <button type="submit" class="w-full md:w-auto px-16 py-6 bg-[var(--text-main)] text-[var(--bg-primary)] font-black uppercase tracking-[0.5em] text-[10px] rounded-full hover:bg-cyan-500 hover:text-black transition-all duration-500 shadow-xl active:scale-95 group">
                         <span class="flex items-center gap-3">
-                            Initiate_Synthesis
+                            Buat Artikel
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                                 <path d="M13 10V3L4 14h7v7l9-11h-7z" />
                             </svg>
@@ -104,12 +104,11 @@
     </div>
 
     <style>
-        /* Desain Dropdown Option agar tidak norak */
         select option {
             background-color: var(--bg-secondary);
             color: var(--text-main);
             text-transform: uppercase;
-            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+            font-family: ui-monospace, monospace;
         }
 
         .italic-adaptive {

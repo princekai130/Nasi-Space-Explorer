@@ -137,7 +137,7 @@
                             <div class="space-y-4">
                                 <h4 class="text-[9px] font-black uppercase tracking-[0.3em] text-[var(--text-main)]">Terminal</h4>
                                 <ul class="space-y-2 text-[10px] text-[var(--text-muted)] uppercase tracking-wider">
-                                    <li><a href="/dashboard" class="hover:text-[var(--text-main)] transition-colors">COMMAND</a></li>
+                                    <li><a href="/dashboard" class="hover:text-[var(--text-main)] transition-colors">Dashboard</a></li>
                                     <li><a href="/favorites" class="hover:text-[var(--text-main)] transition-colors">VAULT</a></li>
                                     <li><a href="/profile" class="hover:text-[var(--text-main)] transition-colors">IDENTITY</a></li>
                                 </ul>
@@ -189,6 +189,43 @@
             }
             setInterval(updateGlobalClock, 1000);
             updateGlobalClock();
+        </script>
+
+        <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+        <style>
+        [x-cloak] { display: none !important; }
+        </style>
+
+        <script>
+        document.addEventListener('alpine:init', () => {
+            Alpine.data('planetSearch', (planets) => ({
+                search: '',
+                planets,
+                filteredPlanets() {
+                    const q = this.search.toLowerCase()
+                    return this.planets.filter(p =>
+                        p.name.toLowerCase().includes(q) ||
+                        (p.english_name && p.english_name.toLowerCase().includes(q))
+                    )
+                }
+            }))
+        })
+        </script>
+
+        <script>
+        document.addEventListener('alpine:init', () => {
+            Alpine.data('asteroidSearch', (asteroids) => ({
+                search: '',
+                asteroids,
+                filteredAsteroids() {
+                    const q = this.search.toLowerCase()
+                    return this.asteroids.filter(a =>
+                        a.name.toLowerCase().includes(q)
+                    )
+                }
+            }))
+        })
         </script>
     </body>
 </html>

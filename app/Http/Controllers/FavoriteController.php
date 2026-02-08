@@ -17,13 +17,15 @@ class FavoriteController extends Controller
     public function store(Request $request)
     {
         Favorite::create([
-            'user_id' => Auth::id(),
-            'title' => $request->title,
-            'image_url' => $request->image_url,
-            'explanation' => $request->explanation
+            'user_id'     => auth()->id(),
+            'title'       => $request->title,
+            'image_url'   => $request->image_url,
+            'explanation' => $request->explanation,
+            'date'        => $request->date,
+            'media_type'  => $request->media_type,
         ]);
 
-        return back()->with('success','Saved to favorites!');
+        return back()->with('success', 'Objek berhasil diarsipkan');
     }
 
     public function destroy($id)

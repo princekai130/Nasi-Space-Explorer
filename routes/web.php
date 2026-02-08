@@ -32,7 +32,9 @@ Route::get('/', function () {
 Route::middleware('auth')->group(function () {
 
     // Dashboard & Profile
-    Route::get('/dashboard', fn () => view('dashboard'))->name('dashboard');
+    Route::get('/dashboard', [DashboardController::class, 'index'])
+    ->middleware('auth')
+    ->name('dashboard');
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
@@ -42,6 +44,7 @@ Route::middleware('auth')->group(function () {
 
     // NASA Planet 
     Route::get('/planets', [PlanetController::class, 'userIndex']);
+    Route::get('/planets/{planet}', [PlanetController::class, 'show']);
 
     // Articles (User)
     Route::get('/articles', [ArticleController::class, 'userIndex']);

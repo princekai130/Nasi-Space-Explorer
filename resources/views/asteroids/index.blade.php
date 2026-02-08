@@ -1,5 +1,9 @@
 <x-app-layout>
-    <div class="min-h-screen bg-[var(--bg-primary)] text-[var(--text-main)] font-sans selection:bg-cyan-500/30 transition-colors duration-500 pb-20">
+    <div
+        x-data="asteroidSearch(@js($asteroids))"
+        x-cloak
+        class="min-h-screen bg-[var(--bg-primary)] text-[var(--text-main)] font-sans selection:bg-cyan-500/30 transition-colors duration-500 pb-20"
+    >
         
         <div class="relative py-20 overflow-hidden border-b border-[var(--border-color)] bg-[var(--bg-primary)]">
             <div class="absolute inset-0 z-0 opacity-10 pointer-events-none">
@@ -16,20 +20,42 @@
                         <h4 class="text-[var(--text-muted)] font-black text-[10px] tracking-[0.8em] uppercase">Deep_Space_Radar</h4>
                     </div>
                     <h1 class="text-5xl md:text-7xl font-black tracking-tighter uppercase italic italic-adaptive transition-all">
-                        Near Earth <span class="text-[var(--text-main)]">Objects</span>
+                        Objek Terdekat <span class="text-[var(--text-main)]">Bumi</span>
                     </h1>
+                </div>
+
+                <div class="relative max-w-xl mx-auto mt-10">
+                    <input
+                        x-model="search"
+                        type="text"
+                        placeholder="Cari asteroid (contoh: Apophis, Bennu...)"
+                        class="w-full bg-[var(--bg-secondary)] border border-[var(--border-color)]
+                            rounded-2xl px-8 py-4 text-sm font-bold uppercase tracking-widest
+                            placeholder:opacity-30 focus:ring-1 focus:ring-cyan-500
+                            focus:border-cyan-500 outline-none transition-all"
+                    >
                 </div>
                 
                 <div class="bg-[var(--bg-secondary)] border border-[var(--border-color)] px-12 py-6 rounded-[2.5rem] text-center shadow-sm backdrop-blur-md">
-                    <p class="text-[9px] text-[var(--text-muted)] uppercase tracking-[0.3em] mb-2 font-bold">Live_Tracking_Count</p>
+                    <p class="text-[9px] text-[var(--text-muted)] uppercase tracking-[0.3em] mb-2 font-bold">Jumlah_Pelacakan_Langsung</p>
                     <p class="text-5xl font-black font-mono text-cyan-500 tracking-tighter">{{ count($asteroids) }}</p>
                 </div>
             </div>
         </div>
 
+        <template x-if="filteredAsteroids().length === 0">
+            <div class="py-32 border-2 border-dashed border-[var(--border-color)]
+                        rounded-[3.5rem] bg-[var(--bg-secondary)]
+                        text-center opacity-50">
+                <p class="text-[10px] font-mono uppercase tracking-[0.3em] italic">
+                    Tidak ada asteroid terdeteksi…
+                </p>
+            </div>
+        </template>
+
         <div class="max-w-7xl mx-auto px-6 py-16">
             <div class="space-y-8">
-                @foreach($asteroids as $a)
+                <template x-for="(a, index) in filteredAsteroids()" :key="a.id">
                     <div class="group relative bg-[var(--bg-secondary)] border border-[var(--border-color)] rounded-[3rem] overflow-hidden transition-all duration-500 hover:border-cyan-500/50 hover:bg-[var(--bg-primary)] hover:shadow-2xl">
                         <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-0">
                             
@@ -37,7 +63,7 @@
                             <div class="lg:col-span-3 h-64 lg:h-full relative overflow-hidden bg-black/20">
                                 <img
                                     src="https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?auto=format&fit=crop&w=800&q=80"
-                                    alt="{{ $a['name'] }}"
+                                    :alt="a.name"
                                     class="w-full h-full object-cover grayscale opacity-60 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-110 transition-all duration-[2s]"
                                 >
                                 {{-- Adaptive Vignette --}}
@@ -45,12 +71,12 @@
                                 <div class="absolute inset-0 bg-gradient-to-t from-[var(--bg-secondary)] via-transparent to-transparent opacity-60"></div>
 
                                 {{-- Hazard Overlay --}}
-                                @if($a->hazardous)
+                                <template x-if="a.hazardous">
                                     <div class="absolute top-6 left-6 flex items-center gap-2 px-3 py-1.5 bg-red-500 text-black rounded-full">
                                         <span class="w-1.5 h-1.5 rounded-full bg-black animate-pulse"></span>
                                         <span class="text-[9px] font-black uppercase tracking-widest">Hazardous</span>
                                     </div>
-                                @endif
+                                </template>
 
                             </div>
 
@@ -58,27 +84,32 @@
                             <div class="lg:col-span-4 p-10 border-b lg:border-b-0 lg:border-r border-[var(--border-color)]">
                                 <div class="space-y-4">
                                     <div>
-                                        <h3 class="text-3xl font-black italic tracking-tighter uppercase group-hover:text-cyan-500 transition-colors leading-none mb-2">
-                                            {{ $a['name'] }}
+                                        <h3
+                                            class="text-3xl font-black italic tracking-tighter uppercase group-hover:text-cyan-500 transition-colors leading-none mb-2"
+                                            x-text="a.name">
                                         </h3>
-                                        <span class="text-[10px] font-mono text-[var(--text-muted)] tracking-[0.2em] uppercase opacity-60">Object_Ref: NEO-{{ str_pad($loop->iteration, 4, '0', STR_PAD_LEFT) }}</span>
+                                        <span
+                                        class="text-[10px] font-mono text-[var(--text-muted)] tracking-[0.2em] uppercase opacity-60"
+                                        x-text="'Object_Ref: NEO-' + String(index + 1).padStart(4, '0')">
+                                        </span>
                                     </div>
                                     
                                     <div class="pt-4">
-                                        <span class="px-4 py-2 rounded-xl border {{ $a['is_potentially_hazardous_asteroid'] ? 'border-red-500/20 text-red-500 bg-red-500/5' : 'border-[var(--border-color)] text-[var(--text-muted)] bg-[var(--bg-primary)]' }} text-[9px] font-black uppercase tracking-[0.2em] inline-block">
-                                            {{ $a['is_potentially_hazardous_asteroid'] ? 'Threat_Priority: High' : 'Threat_Priority: Zero' }}
-                                        </span>
+                                        <span
+                                            class="px-4 py-2 rounded-xl border text-[9px] font-black uppercase tracking-[0.2em]"
+                                            :class="a.hazardous
+                                                ? 'border-red-500/20 text-red-500 bg-red-500/5'
+                                                : 'border-[var(--border-color)] text-[var(--text-muted)] bg-[var(--bg-primary)]'"
+                                            x-text="a.hazardous ? 'Threat_Priority: High' : 'Threat_Priority: Zero'">
+                                            </span>
                                     </div>
                                 </div>
                             </div>
 
                             {{-- METRICS SECTOR: Telemetry --}}
                             <div class="space-y-1">
-                                <p class="text-[8px] uppercase tracking-widest text-[var(--text-muted)] font-black">
-                                    Miss_Distance
-                                </p>
                                 <p class="text-xl font-black font-mono italic">
-                                    {{ number_format($a->miss_distance / 1000000, 2) }}
+                                    <span x-text="(a.miss_distance / 1000000).toFixed(2)"></span>
                                     <span class="text-[10px] opacity-40 ml-1">M KM</span>
                                 </p>
                             </div>
@@ -88,7 +119,7 @@
                                     Velocity
                                 </p>
                                 <p class="text-xl font-black font-mono italic">
-                                    {{ round($a->velocity / 1000) }}
+                                    <span x-text="Math.round(a.velocity / 1000)"></span>
                                     <span class="text-[10px] opacity-40 ml-1">K KM/H</span>
                                 </p>
                             </div>
@@ -98,13 +129,13 @@
                             <div class="lg:col-span-2 p-10 lg:pr-12 flex justify-center lg:justify-end">
                                 <form action="/asteroid-favorites" method="POST" class="w-full lg:w-auto">
                                     @csrf
-                                    <input type="hidden" name="name" value="{{ $a->name }}">
-                                    <input type="hidden" name="diameter" value="{{ round($a->diameter) }} m">
-                                    <input type="hidden" name="miss_distance" value="{{ $a->miss_distance }}">
-                                    <input type="hidden" name="hazardous" value="{{ $a->hazardous ? 1 : 0 }}">
+                                    <input type="hidden" name="name" :value="a.name">
+                                    <input type="hidden" name="diameter" :value="Math.round(a.diameter) + ' m'">
+                                    <input type="hidden" name="miss_distance" :value="a.miss_distance">
+                                    <input type="hidden" name="hazardous" :value="a.hazardous ? 1 : 0">
                                     
                                     <button type="submit" class="w-full flex items-center justify-center gap-3 px-8 py-5 bg-[var(--text-main)] text-[var(--bg-primary)] rounded-2xl hover:bg-cyan-500 hover:text-black transition-all duration-300 active:scale-95 shadow-xl group/btn">
-                                        <span class="text-[10px] font-black uppercase tracking-[0.3em]">Archive</span>
+                                        <span class="text-[10px] font-black uppercase tracking-[0.3em]">Arsipkan</span>
                                         <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 group-hover/btn:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
                                             <path d="M12 4v16m8-8H4" />
                                         </svg>
@@ -114,7 +145,7 @@
 
                         </div>
                     </div>
-                @endforeach
+                </template>
             </div>
         </div>
     </div>

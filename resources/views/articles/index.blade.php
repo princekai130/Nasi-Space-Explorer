@@ -9,9 +9,9 @@
             <div class="relative z-10 max-w-5xl mx-auto px-6">
                 <div class="flex flex-col md:flex-row md:items-end justify-between gap-8">
                     <div class="space-y-3">
-                        <h4 class="text-[var(--text-muted)] font-black text-[10px] tracking-[0.8em] uppercase animate-fade-in">Celestial_Archive</h4>
+                        <h4 class="text-[var(--text-muted)] font-black text-[10px] tracking-[0.8em] uppercase animate-fade-in">Artikel</h4>
                         <h1 class="text-6xl font-black tracking-tighter uppercase italic italic-adaptive transition-all">
-                            Space <span class="text-[var(--text-main)]">Chronicles</span>
+                            Kronik <span class="text-[var(--text-main)]">Luar Angkasa</span>
                         </h1>
                     </div>
                     <p class="max-w-xs text-[var(--text-muted)] text-xs md:text-sm font-light leading-relaxed italic border-l border-[var(--border-color)] pl-6">
@@ -73,7 +73,7 @@
 
                                         <div class="mt-8 flex items-center justify-between border-t border-[var(--border-color)] pt-6">
                                             <span class="text-[9px] font-black uppercase tracking-[0.4em] text-[var(--text-muted)] group-hover:text-cyan-500 transition-all flex items-center gap-2">
-                                                Engage <span class="group-hover:translate-x-2 transition-transform">→</span>
+                                                Lihat Selengkapnya <span class="group-hover:translate-x-2 transition-transform">→</span>
                                             </span>
                                             <div class="text-[9px] font-mono opacity-20 uppercase">
                                                 ID: CR-{{ $a->id }}
