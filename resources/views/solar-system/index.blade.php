@@ -1,60 +1,79 @@
 <x-app-layout>
-    <div id="solar-system-page" style="position: relative; width: 100%; min-height: 100vh; overflow: hidden; background: #000000;">
+    <div id="solar-system-page" class="relative w-full min-h-screen overflow-hidden bg-black dark:bg-black">
         
         <!-- Zoom Controls -->
-        <div id="zoom-controls" style="position: absolute; top: 20px; left: 20px; z-index: 10; display: flex; flex-direction: column; gap: 10px;">
+        <div id="zoom-controls" class="fixed top-20 left-4 md:left-6 z-10 flex flex-col gap-3">
             <button class="zoom-btn" id="zoom-in" title="Zoom In">+</button>
             <button class="zoom-btn" id="zoom-out" title="Zoom Out">−</button>
             <button class="zoom-btn" id="reset-view" title="Reset View">⟲</button>
         </div>
 
         <!-- Info Panel -->
-        <div id="info-panel" style="position: absolute; top: 20px; right: 20px; z-index: 10;">
-            <h2 style="font-size: 1.25rem; font-weight: bold; margin-bottom: 0.5rem; background: linear-gradient(to right, #22d3ee, #3b82f6); -webkit-background-clip: text; background-clip: text; color: transparent;">
+        <div id="info-panel" class="fixed top-20 right-4 md:right-6 z-10 max-w-[300px]">
+            <h2 class="text-xl font-bold mb-2 bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
                 Galactic Explorer Ultra
             </h2>
-            <div id="planet-info" style="font-size: 0.875rem; color: #d1d5db; margin-top: 0.75rem;">
-                <p style="font-weight: 600; color: white; margin-bottom: 0.25rem;">The Sun</p>
-                <p style="font-size: 0.75rem;">Temperature: 5,778 K</p>
-                <p style="font-size: 0.75rem;">Mass: 1.989 × 10³⁰ kg</p>
-                <p style="font-size: 0.75rem; margin-top: 0.5rem;">Explore our solar system with realistic lighting and physically accurate planet rendering.</p>
+            <div id="planet-info" class="text-sm text-gray-300 dark:text-gray-300 mt-3">
+                <p class="font-semibold text-gray-800 dark:text-white mb-1">The Sun</p>
+                <p class="text-xs text-gray-600 dark:text-gray-400">Temperature: 5,778 K</p>
+                <p class="text-xs text-gray-600 dark:text-gray-400">Mass: 1.989 × 10³⁰ kg</p>
+                <p class="text-xs text-gray-600 dark:text-gray-400 mt-2">Explore our solar system with realistic lighting and physically accurate planet rendering.</p>
             </div>
         </div>
 
         <!-- Controls -->
-        <div id="controls" style="position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 10;">
+        <div id="controls" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-10">
             <label class="control-label">
-                <input type="checkbox" id="toggle-orbits" checked> Show Orbits
+                <input type="checkbox" id="toggle-orbits" checked> 
+                <span>Show Orbits</span>
             </label>
             <label class="control-label">
-                <input type="checkbox" id="toggle-labels" checked> Show Labels
+                <input type="checkbox" id="toggle-labels" checked> 
+                <span>Show Labels</span>
             </label>
             <label class="control-label">
-                Speed: <input type="range" id="speed-slider" min="0" max="3" step="0.1" value="1">
+                <span>Speed:</span>
+                <input type="range" id="speed-slider" min="0" max="3" step="0.1" value="1" class="ml-2">
             </label>
         </div>
 
         <!-- Three.js Container -->
-        <div id="three-container" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1;"></div>
+        <div id="three-container" class="fixed top-0 left-0 w-full h-full z-[1]"></div>
     </div>
 
     <style>
+        /* Info Panel - Adaptive to light/dark mode */
         #info-panel {
             background: rgba(0, 0, 0, 0.85);
-            -webkit-backdrop-filter: blur(10px);
             backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
             border: 1px solid rgba(255, 255, 255, 0.2);
             border-radius: 15px;
             padding: 20px;
-            color: white;
-            max-width: 300px;
             box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
         }
+
+        /* Light mode adjustment for info panel */
+        @media (prefers-color-scheme: light) {
+            #info-panel {
+                background: rgba(255, 255, 255, 0.95);
+                border: 1px solid rgba(0, 0, 0, 0.1);
+                box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            }
+        }
+
+        /* If using class-based dark mode */
+        html:not(.dark) #info-panel {
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
         
+        /* Controls Panel - Adaptive */
         #controls {
             background: rgba(0, 0, 0, 0.85);
-            -webkit-backdrop-filter: blur(10px);
             backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
             border: 1px solid rgba(255, 255, 255, 0.2);
             border-radius: 15px;
             padding: 15px 30px;
@@ -64,13 +83,28 @@
             align-items: center;
             flex-wrap: wrap;
         }
+
+        @media (prefers-color-scheme: light) {
+            #controls {
+                background: rgba(255, 255, 255, 0.95);
+                border: 1px solid rgba(0, 0, 0, 0.1);
+                box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            }
+        }
+
+        html:not(.dark) #controls {
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
         
+        /* Zoom Buttons - Adaptive */
         .zoom-btn {
             width: 45px;
             height: 45px;
             background: rgba(0, 0, 0, 0.85);
-            -webkit-backdrop-filter: blur(10px);
             backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
             border: 1px solid rgba(255, 255, 255, 0.2);
             border-radius: 10px;
             color: white;
@@ -83,17 +117,46 @@
             transition: all 0.3s ease;
             box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
         }
+
+        @media (prefers-color-scheme: light) {
+            .zoom-btn {
+                background: rgba(255, 255, 255, 0.95);
+                border: 1px solid rgba(0, 0, 0, 0.1);
+                color: #1f2937;
+                box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+            }
+        }
+
+        html:not(.dark) .zoom-btn {
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            color: #1f2937;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+        }
         
         .zoom-btn:hover {
             background: rgba(255, 255, 255, 0.15);
             border-color: rgba(255, 255, 255, 0.4);
             transform: scale(1.05);
         }
+
+        @media (prefers-color-scheme: light) {
+            .zoom-btn:hover {
+                background: rgba(229, 231, 235, 1);
+                border-color: rgba(0, 0, 0, 0.2);
+            }
+        }
+
+        html:not(.dark) .zoom-btn:hover {
+            background: rgba(229, 231, 235, 1);
+            border-color: rgba(0, 0, 0, 0.2);
+        }
         
         .zoom-btn:active {
             transform: scale(0.95);
         }
         
+        /* Control Labels - Adaptive */
         .control-label {
             color: white;
             font-size: 13px;
@@ -103,21 +166,34 @@
             cursor: pointer;
             user-select: none;
         }
+
+        @media (prefers-color-scheme: light) {
+            .control-label {
+                color: #1f2937;
+            }
+        }
+
+        html:not(.dark) .control-label {
+            color: #1f2937;
+        }
         
         input[type="checkbox"] {
             cursor: pointer;
             width: 16px;
             height: 16px;
+            accent-color: #3b82f6;
         }
         
         input[type="range"] {
             cursor: pointer;
             width: 120px;
+            accent-color: #3b82f6;
         }
         
+        /* Responsive */
         @media (max-width: 768px) {
             #info-panel {
-                top: 10px;
+                top: 60px;
                 right: 10px;
                 max-width: 250px;
                 padding: 15px;
@@ -128,10 +204,11 @@
                 bottom: 10px;
                 padding: 10px 15px;
                 font-size: 12px;
+                gap: 10px;
             }
             
             #zoom-controls {
-                top: 10px;
+                top: 60px;
                 left: 10px;
             }
             
@@ -140,6 +217,19 @@
                 height: 40px;
                 font-size: 20px;
             }
+
+            .control-label {
+                font-size: 11px;
+            }
+
+            input[type="range"] {
+                width: 80px;
+            }
+        }
+
+        /* Ensure canvas doesn't interfere with navbar */
+        #three-container canvas {
+            display: block;
         }
     </style>
 
@@ -168,8 +258,8 @@
         const container = document.getElementById('three-container');
         
         const scene = new THREE.Scene();
-        scene.background = new THREE.Color(0x000000); // Pure black for better star visibility
-        scene.fog = new THREE.FogExp2(0x000000, 0.00012); // Darker fog
+        scene.background = new THREE.Color(0x000000);
+        scene.fog = new THREE.FogExp2(0x000000, 0.00012);
 
         const camera = new THREE.PerspectiveCamera(50, container.clientWidth / container.clientHeight, 0.1, 15000);
         camera.position.set(0, 500, 1000);
@@ -307,12 +397,11 @@
         const sunTexture = createProceduralTexture('sun', null, null, 1024);
         const sunMaterial = new THREE.MeshBasicMaterial({ 
             map: sunTexture,
-            color: 0xffcc77 // More natural sun color
+            color: 0xffcc77
         });
         const sun = new THREE.Mesh(sunGeometry, sunMaterial);
         scene.add(sun);
 
-        // Sun corona layers - more subtle and realistic
         const coronaLayers = [
             { size: 90, opacity: 0.15, color: 0xffbb44 },
             { size: 110, opacity: 0.08, color: 0xffaa33 },
@@ -595,15 +684,288 @@
         starGeometry.setAttribute('size', new THREE.Float32BufferAttribute(starSizes, 1));
 
         const starMaterial = new THREE.PointsMaterial({ 
-            size: 2.5, // Bigger stars
+            size: 2.5,
             vertexColors: true,
             transparent: true,
-            opacity: 1.0, // Full opacity for clearer visibility
+            opacity: 1.0,
             sizeAttenuation: true
         });
 
         const stars = new THREE.Points(starGeometry, starMaterial);
         scene.add(stars);
+
+        // ==================== NEBULAE ====================
+        // Create multiple colorful nebulae in the background
+        const nebulaColors = [
+            { color: 0x8844ff, position: [3000, 1500, -4000], size: 1800, opacity: 0.12 },  // Purple
+            { color: 0xff4488, position: [-3500, -1000, -3500], size: 1500, opacity: 0.10 }, // Pink
+            { color: 0x44ffff, position: [2500, -2000, -4500], size: 2000, opacity: 0.08 },  // Cyan
+            { color: 0xff8844, position: [-2000, 2500, -3800], size: 1600, opacity: 0.11 },  // Orange
+            { color: 0x44ff88, position: [4000, 500, -5000], size: 1400, opacity: 0.09 },    // Green
+            { color: 0x8888ff, position: [-4500, -1500, -4200], size: 1700, opacity: 0.10 }  // Blue
+        ];
+
+        nebulaColors.forEach((nebula, index) => {
+            // Create nebula texture
+            const nebulaCanvas = document.createElement('canvas');
+            nebulaCanvas.width = 512;
+            nebulaCanvas.height = 512;
+            const nebulaCtx = nebulaCanvas.getContext('2d');
+            
+            // Multiple gradient layers for depth
+            const gradient = nebulaCtx.createRadialGradient(256, 256, 0, 256, 256, 256);
+            const color = new THREE.Color(nebula.color);
+            const colorStr = `rgb(${Math.floor(color.r * 255)}, ${Math.floor(color.g * 255)}, ${Math.floor(color.b * 255)})`;
+            
+            gradient.addColorStop(0, colorStr);
+            gradient.addColorStop(0.3, colorStr.replace('rgb', 'rgba').replace(')', ', 0.6)'));
+            gradient.addColorStop(0.6, colorStr.replace('rgb', 'rgba').replace(')', ', 0.3)'));
+            gradient.addColorStop(1, 'rgba(0, 0, 0, 0)');
+            
+            nebulaCtx.fillStyle = gradient;
+            nebulaCtx.fillRect(0, 0, 512, 512);
+            
+            // Add some noise/dust particles
+            for (let i = 0; i < 300; i++) {
+                const x = Math.random() * 512;
+                const y = Math.random() * 512;
+                const size = Math.random() * 3;
+                nebulaCtx.fillStyle = `rgba(255, 255, 255, ${Math.random() * 0.3})`;
+                nebulaCtx.fillRect(x, y, size, size);
+            }
+            
+            const nebulaTexture = new THREE.CanvasTexture(nebulaCanvas);
+            const nebulaMaterial = new THREE.SpriteMaterial({
+                map: nebulaTexture,
+                color: nebula.color,
+                transparent: true,
+                opacity: nebula.opacity,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false
+            });
+            
+            const nebulaSprite = new THREE.Sprite(nebulaMaterial);
+            nebulaSprite.position.set(...nebula.position);
+            nebulaSprite.scale.set(nebula.size, nebula.size, 1);
+            nebulaSprite.userData.rotationSpeed = (Math.random() - 0.5) * 0.0001;
+            scene.add(nebulaSprite);
+        });
+
+        // ==================== DISTANT GALAXIES ====================
+        const galaxies = [];
+        const galaxyData = [
+            { position: [5500, 2000, -6000], size: 400, rotation: 0.3, color: 0xffffcc, type: 'spiral' },
+            { position: [-6000, -2500, -7000], size: 350, rotation: 0.8, color: 0xffccff, type: 'spiral' },
+            { position: [4500, -3000, -6500], size: 300, rotation: 1.2, color: 0xccffff, type: 'elliptical' },
+            { position: [-5000, 3500, -6800], size: 280, rotation: 0.5, color: 0xffffee, type: 'spiral' },
+            { position: [6500, 1000, -7500], size: 320, rotation: 1.5, color: 0xffeedd, type: 'elliptical' }
+        ];
+
+        galaxyData.forEach(galaxy => {
+            const galaxyCanvas = document.createElement('canvas');
+            galaxyCanvas.width = 256;
+            galaxyCanvas.height = 256;
+            const ctx = galaxyCanvas.getContext('2d');
+            
+            if (galaxy.type === 'spiral') {
+                // Spiral galaxy
+                const centerX = 128;
+                const centerY = 128;
+                
+                // Core
+                const coreGradient = ctx.createRadialGradient(centerX, centerY, 0, centerX, centerY, 30);
+                coreGradient.addColorStop(0, '#ffffff');
+                coreGradient.addColorStop(0.5, '#ffeecc');
+                coreGradient.addColorStop(1, 'rgba(255, 238, 204, 0)');
+                ctx.fillStyle = coreGradient;
+                ctx.fillRect(0, 0, 256, 256);
+                
+                // Spiral arms
+                ctx.save();
+                ctx.translate(centerX, centerY);
+                ctx.rotate(galaxy.rotation);
+                
+                for (let arm = 0; arm < 3; arm++) {
+                    const armRotation = (arm * Math.PI * 2) / 3;
+                    ctx.save();
+                    ctx.rotate(armRotation);
+                    
+                    for (let i = 0; i < 200; i++) {
+                        const t = i / 200;
+                        const angle = t * Math.PI * 4;
+                        const radius = t * 80;
+                        const x = Math.cos(angle) * radius;
+                        const y = Math.sin(angle) * radius;
+                        
+                        ctx.fillStyle = `rgba(200, 200, 255, ${(1 - t) * 0.3})`;
+                        ctx.fillRect(x - 1, y - 1, 2, 2);
+                    }
+                    ctx.restore();
+                }
+                ctx.restore();
+                
+            } else {
+                // Elliptical galaxy
+                const gradient = ctx.createRadialGradient(128, 128, 0, 128, 128, 100);
+                gradient.addColorStop(0, '#ffffee');
+                gradient.addColorStop(0.3, '#ffeecc');
+                gradient.addColorStop(0.7, 'rgba(255, 238, 204, 0.3)');
+                gradient.addColorStop(1, 'rgba(255, 238, 204, 0)');
+                ctx.fillStyle = gradient;
+                
+                ctx.save();
+                ctx.translate(128, 128);
+                ctx.scale(1, 0.6);
+                ctx.beginPath();
+                ctx.arc(0, 0, 100, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+            
+            // Add stars to galaxy
+            for (let i = 0; i < 50; i++) {
+                const x = 128 + (Math.random() - 0.5) * 150;
+                const y = 128 + (Math.random() - 0.5) * 150;
+                ctx.fillStyle = `rgba(255, 255, 255, ${Math.random() * 0.5})`;
+                ctx.fillRect(x, y, 1, 1);
+            }
+            
+            const galaxyTexture = new THREE.CanvasTexture(galaxyCanvas);
+            const galaxyMaterial = new THREE.SpriteMaterial({
+                map: galaxyTexture,
+                color: galaxy.color,
+                transparent: true,
+                opacity: 0.4,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false
+            });
+            
+            const galaxySprite = new THREE.Sprite(galaxyMaterial);
+            galaxySprite.position.set(...galaxy.position);
+            galaxySprite.scale.set(galaxy.size, galaxy.size, 1);
+            galaxySprite.userData.rotationSpeed = 0.0001;
+            scene.add(galaxySprite);
+            galaxies.push(galaxySprite);
+        });
+
+        // ==================== PULSARS / DISTANT STARS ====================
+        const pulsars = [];
+        for (let i = 0; i < 15; i++) {
+            const angle = Math.random() * Math.PI * 2;
+            const phi = Math.random() * Math.PI;
+            const distance = 7000 + Math.random() * 3000;
+            
+            const pulsarGeometry = new THREE.SphereGeometry(3, 8, 8);
+            const pulsarColor = new THREE.Color().setHSL(Math.random(), 0.8, 0.6);
+            const pulsarMaterial = new THREE.MeshBasicMaterial({
+                color: pulsarColor,
+                transparent: true,
+                opacity: 0.8
+            });
+            
+            const pulsar = new THREE.Mesh(pulsarGeometry, pulsarMaterial);
+            pulsar.position.set(
+                Math.sin(phi) * Math.cos(angle) * distance,
+                Math.cos(phi) * distance,
+                Math.sin(phi) * Math.sin(angle) * distance
+            );
+            
+            // Add glow
+            const glowGeometry = new THREE.SphereGeometry(8, 8, 8);
+            const glowMaterial = new THREE.MeshBasicMaterial({
+                color: pulsarColor,
+                transparent: true,
+                opacity: 0.2,
+                blending: THREE.AdditiveBlending
+            });
+            const glow = new THREE.Mesh(glowGeometry, glowMaterial);
+            glow.position.copy(pulsar.position);
+            
+            pulsar.userData = {
+                glow: glow,
+                pulseSpeed: 0.5 + Math.random() * 1.5,
+                pulsePhase: Math.random() * Math.PI * 2
+            };
+            
+            scene.add(pulsar);
+            scene.add(glow);
+            pulsars.push(pulsar);
+        }
+
+        // ==================== SPACE DUST CLOUDS ====================
+        const dustClouds = [];
+        for (let i = 0; i < 20; i++) {
+            const dustCanvas = document.createElement('canvas');
+            dustCanvas.width = 128;
+            dustCanvas.height = 128;
+            const dustCtx = dustCanvas.getContext('2d');
+            
+            const gradient = dustCtx.createRadialGradient(64, 64, 0, 64, 64, 64);
+            gradient.addColorStop(0, 'rgba(100, 80, 120, 0.15)');
+            gradient.addColorStop(0.5, 'rgba(80, 60, 100, 0.08)');
+            gradient.addColorStop(1, 'rgba(0, 0, 0, 0)');
+            dustCtx.fillStyle = gradient;
+            dustCtx.fillRect(0, 0, 128, 128);
+            
+            const dustTexture = new THREE.CanvasTexture(dustCanvas);
+            const dustMaterial = new THREE.SpriteMaterial({
+                map: dustTexture,
+                transparent: true,
+                opacity: 0.3,
+                blending: THREE.NormalBlending,
+                depthWrite: false
+            });
+            
+            const dust = new THREE.Sprite(dustMaterial);
+            const angle = Math.random() * Math.PI * 2;
+            const distance = 2000 + Math.random() * 4000;
+            dust.position.set(
+                Math.cos(angle) * distance,
+                (Math.random() - 0.5) * 3000,
+                Math.sin(angle) * distance
+            );
+            dust.scale.set(400 + Math.random() * 600, 400 + Math.random() * 600, 1);
+            
+            scene.add(dust);
+            dustClouds.push(dust);
+        }
+
+        // ==================== ASTEROID FIELD (More Distant) ====================
+        const distantAsteroids = new THREE.Group();
+        for (let i = 0; i < 300; i++) {
+            const size = 2 + Math.random() * 8;
+            const geometry = new THREE.IcosahedronGeometry(size, 0);
+            const material = new THREE.MeshStandardMaterial({
+                color: new THREE.Color().setHSL(0.1, 0.2, 0.15 + Math.random() * 0.2),
+                roughness: 0.9,
+                metalness: 0.1
+            });
+            
+            const asteroid = new THREE.Mesh(geometry, material);
+            const distance = 2000 + Math.random() * 2000;
+            const angle = Math.random() * Math.PI * 2;
+            
+            asteroid.position.set(
+                Math.cos(angle) * distance,
+                (Math.random() - 0.5) * 500,
+                Math.sin(angle) * distance
+            );
+            
+            asteroid.rotation.set(
+                Math.random() * Math.PI,
+                Math.random() * Math.PI,
+                Math.random() * Math.PI
+            );
+            
+            asteroid.userData.rotationSpeed = {
+                x: (Math.random() - 0.5) * 0.01,
+                y: (Math.random() - 0.5) * 0.01,
+                z: (Math.random() - 0.5) * 0.01
+            };
+            
+            distantAsteroids.add(asteroid);
+        }
+        scene.add(distantAsteroids);
 
         // ==================== SHOOTING STARS / METEORS ====================
         const shootingStars = [];
@@ -615,7 +977,6 @@
             }
 
             reset() {
-                // Random starting position far from center
                 const angle = Math.random() * Math.PI * 2;
                 const distance = 3000 + Math.random() * 2000;
                 const height = (Math.random() - 0.5) * 2000;
@@ -626,19 +987,17 @@
                     Math.sin(angle) * distance
                 );
 
-                // Direction towards center with some randomness
                 this.direction = new THREE.Vector3(
                     -this.startPos.x + (Math.random() - 0.5) * 1000,
                     -this.startPos.y + (Math.random() - 0.5) * 500,
                     -this.startPos.z + (Math.random() - 0.5) * 1000
                 ).normalize();
 
-                this.speed = 15 + Math.random() * 25; // Variable speed
+                this.speed = 15 + Math.random() * 25;
                 this.life = 0;
                 this.maxLife = 80 + Math.random() * 100;
                 this.active = true;
 
-                // Create trail geometry
                 const trailLength = 50;
                 const positions = new Float32Array(trailLength * 3);
                 const opacities = new Float32Array(trailLength);
@@ -654,7 +1013,6 @@
                 geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
                 geometry.setAttribute('opacity', new THREE.BufferAttribute(opacities, 1));
 
-                // Custom shader material for trail
                 const material = new THREE.ShaderMaterial({
                     uniforms: {
                         color: { value: new THREE.Color(0xffffff) }
@@ -683,7 +1041,6 @@
                 this.trail = new THREE.Points(geometry, material);
                 scene.add(this.trail);
 
-                // Head of meteor (bright point)
                 const headGeometry = new THREE.SphereGeometry(2, 8, 8);
                 const headMaterial = new THREE.MeshBasicMaterial({
                     color: 0xffffee,
@@ -693,7 +1050,6 @@
                 this.head = new THREE.Mesh(headGeometry, headMaterial);
                 scene.add(this.head);
 
-                // Glow around head
                 const glowGeometry = new THREE.SphereGeometry(5, 8, 8);
                 const glowMaterial = new THREE.MeshBasicMaterial({
                     color: 0xaaccff,
@@ -718,32 +1074,25 @@
                     return;
                 }
 
-                // Update position
                 this.currentPos.addScaledVector(this.direction, this.speed);
-
-                // Update head position
                 this.head.position.copy(this.currentPos);
                 this.glow.position.copy(this.currentPos);
 
-                // Update trail
                 const positions = this.trail.geometry.attributes.position.array;
                 const trailLength = positions.length / 3;
 
-                // Shift trail positions
                 for (let i = trailLength - 1; i > 0; i--) {
                     positions[i * 3] = positions[(i - 1) * 3];
                     positions[i * 3 + 1] = positions[(i - 1) * 3 + 1];
                     positions[i * 3 + 2] = positions[(i - 1) * 3 + 2];
                 }
 
-                // Set newest position
                 positions[0] = this.currentPos.x;
                 positions[1] = this.currentPos.y;
                 positions[2] = this.currentPos.z;
 
                 this.trail.geometry.attributes.position.needsUpdate = true;
 
-                // Fade out as life progresses
                 const fadeProgress = this.life / this.maxLife;
                 const opacity = 1 - fadeProgress;
                 this.head.material.opacity = opacity * 0.9;
@@ -763,20 +1112,18 @@
             }
         }
 
-        // Create initial shooting stars
         for (let i = 0; i < MAX_SHOOTING_STARS; i++) {
             shootingStars.push(new ShootingStar());
         }
 
-        // Randomly spawn new shooting stars
         setInterval(() => {
-            if (Math.random() < 0.3) { // 30% chance every interval
+            if (Math.random() < 0.3) {
                 const availableStar = shootingStars.find(s => !s.active);
                 if (availableStar) {
                     availableStar.reset();
                 }
             }
-        }, 2000); // Check every 2 seconds
+        }, 2000);
 
         // ==================== CONTROLS ====================
         let speedMultiplier = 1.0;
@@ -864,9 +1211,17 @@
             if (intersects.length > 0) {
                 const clickedPlanet = intersects[0].object;
                 const info = clickedPlanet.userData.info || 'No information available';
+                
+                // Check if dark mode
+                const isDark = document.documentElement.classList.contains('dark') || 
+                               window.matchMedia('(prefers-color-scheme: dark)').matches;
+                
+                const textColor = isDark ? 'white' : '#1f2937';
+                const subTextColor = isDark ? '#d1d5db' : '#6b7280';
+                
                 document.getElementById('planet-info').innerHTML = `
-                    <p style="font-weight: 600; color: white; margin-bottom: 0.25rem;">${clickedPlanet.userData.name}</p>
-                    <p style="font-size: 0.75rem; color: #d1d5db;">${info}</p>
+                    <p style="font-weight: 600; color: ${textColor}; margin-bottom: 0.25rem;">${clickedPlanet.userData.name}</p>
+                    <p style="font-size: 0.75rem; color: ${subTextColor};">${info}</p>
                 `;
             }
         });
@@ -875,7 +1230,6 @@
         function animate() {
             requestAnimationFrame(animate);
 
-            // Update shooting stars
             shootingStars.forEach(star => star.update());
 
             planetMeshes.forEach((p, index) => {
@@ -903,6 +1257,38 @@
                 ast.rotation.x += ast.userData.rotationSpeed.x * speedMultiplier;
                 ast.rotation.y += ast.userData.rotationSpeed.y * speedMultiplier;
                 ast.rotation.z += ast.userData.rotationSpeed.z * speedMultiplier;
+            });
+
+            // Animate distant asteroids
+            distantAsteroids.rotation.y += 0.00005 * speedMultiplier;
+            distantAsteroids.children.forEach(ast => {
+                ast.rotation.x += ast.userData.rotationSpeed.x * speedMultiplier;
+                ast.rotation.y += ast.userData.rotationSpeed.y * speedMultiplier;
+                ast.rotation.z += ast.userData.rotationSpeed.z * speedMultiplier;
+            });
+
+            // Rotate galaxies slowly
+            galaxies.forEach(galaxy => {
+                galaxy.material.rotation += galaxy.userData.rotationSpeed * speedMultiplier;
+            });
+
+            // Pulse pulsars
+            const time = Date.now() * 0.001;
+            pulsars.forEach(pulsar => {
+                const pulse = Math.sin(time * pulsar.userData.pulseSpeed + pulsar.userData.pulsePhase);
+                const scale = 1 + pulse * 0.3;
+                pulsar.scale.setScalar(scale);
+                pulsar.userData.glow.scale.setScalar(scale * 2);
+                
+                const opacity = 0.5 + pulse * 0.3;
+                pulsar.material.opacity = opacity;
+                pulsar.userData.glow.material.opacity = opacity * 0.2;
+            });
+
+            // Gentle drift for dust clouds
+            dustClouds.forEach((dust, index) => {
+                dust.position.x += Math.sin(time * 0.1 + index) * 0.1;
+                dust.position.y += Math.cos(time * 0.15 + index) * 0.05;
             });
 
             controls.update();

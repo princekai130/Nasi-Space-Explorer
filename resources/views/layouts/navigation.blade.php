@@ -16,13 +16,14 @@
                 <div class="hidden lg:flex items-center gap-1">
                     @php
                         $navLinks = [
-                            ['url' => '/dashboard', 'label' => 'Command'],
+                            ['url' => '/dashboard', 'label' => 'Dashboard'],
                             ['url' => '/apod', 'label' => 'APOD'],
                             ['url' => '/planets', 'label' => 'Planets'],
-                            ['url' => '/solar-system', 'label' => '3D_Orbit'],
-                            ['url' => '/asteroids', 'label' => 'Radar'],
-                            ['url' => '/articles', 'label' => 'Logs'],
-                            ['url' => '/favorites', 'label' => 'Vault'],
+                            ['url' => '/solar-system', 'label' => 'Orbit 3D'],
+                            ['url' => '/asteroids', 'label' => 'Asteroids'],
+                            ['url' => '/articles', 'label' => 'Artikel'],
+                            ['url' => '/favorites', 'label' => 'Favorit APOD'],
+                            ['url' => '/asteroid-favorites', 'label' => 'Favorit Asteroid'],
                         ];
                     @endphp
 
@@ -37,16 +38,18 @@
                     <div x-data="{ openAdmin: false }" class="relative ml-4">
                         <button @click="openAdmin = !openAdmin" @click.outside="openAdmin = false"
                             class="flex items-center gap-2 px-4 py-1.5 text-[9px] font-black uppercase tracking-[0.4em] text-cyan-500 bg-cyan-500/5 border border-cyan-500/20 rounded-full hover:bg-cyan-500 hover:text-black transition-all duration-500">
-                            Admin_Root
+                            Admin Root
                             <svg class="w-3 h-3 transition-transform" :class="{'rotate-180': openAdmin}" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg>
                         </button>
                         <div x-show="openAdmin" x-transition x-cloak class="absolute left-0 mt-4 w-56 bg-[var(--bg-secondary)] border border-[var(--border-color)] rounded-2xl shadow-2xl backdrop-blur-2xl overflow-hidden z-50">
                             <div class="px-4 py-2 border-b border-[var(--border-color)] bg-[var(--bg-primary)]/50">
-                                <span class="text-[8px] font-black text-cyan-500 uppercase tracking-widest">Control_Panels</span>
+                                <span class="text-[8px] font-black text-cyan-500 uppercase tracking-widest">Panel Admin</span>
                             </div>
-                            <a href="/admin/dashboard" class="block px-5 py-3.5 text-[9px] uppercase tracking-[0.3em] text-[var(--text-muted)] hover:bg-[var(--text-main)] hover:text-[var(--bg-primary)] transition-all">Console_Dashboard</a>
-                            <a href="/admin/planets" class="block px-5 py-3.5 text-[9px] uppercase tracking-[0.3em] text-[var(--text-muted)] hover:bg-[var(--text-main)] hover:text-[var(--bg-primary)] transition-all">Asset_Manager</a>
-                            <a href="/admin/articles" class="block px-5 py-3.5 text-[9px] uppercase tracking-[0.3em] text-[var(--text-muted)] hover:bg-[var(--text-main)] hover:text-[var(--bg-primary)] transition-all">Chronicle_Logs</a>
+                            <a href="/admin/dashboard" class="block px-5 py-3.5 text-[9px] uppercase tracking-[0.3em] text-[var(--text-muted)] hover:bg-[var(--text-main)] hover:text-[var(--bg-primary)] transition-all">Dashboard Admin</a>
+                            <a href="/admin/planets" class="block px-5 py-3.5 text-[9px] uppercase tracking-[0.3em] text-[var(--text-muted)] hover:bg-[var(--text-main)] hover:text-[var(--bg-primary)] transition-all"> Kelola Planet</a>
+                            <a href="/admin/articles" class="block px-5 py-3.5 text-[9px] uppercase tracking-[0.3em] text-[var(--text-muted)] hover:bg-[var(--text-main)] hover:text-[var(--bg-primary)] transition-all">Kelola Artikel</a>
+                            <a href="/admin/apod" class="block px-5 py-3.5 text-[9px] uppercase tracking-[0.3em] text-[var(--text-muted)] hover:bg-[var(--text-main)] hover:text-[var(--bg-primary)] transition-all">Kelola APOD</a>
+                            <a href="/admin/asteroids" class="block px-5 py-3.5 text-[9px] uppercase tracking-[0.3em] text-[var(--text-muted)] hover:bg-[var(--text-main)] hover:text-[var(--bg-primary)] transition-all">Kelola Asteroid</a>
                         </div>
                     </div>
                     @endif
@@ -94,14 +97,14 @@
                                     <p class="text-[11px] font-bold text-[var(--text-main)] truncate italic">{{ Auth::user()->email }}</p>
                                 </div>
                                 <x-dropdown-link :href="route('profile.edit')" class="text-[10px] uppercase tracking-[0.2em] text-[var(--text-muted)] hover:text-cyan-500 hover:bg-[var(--bg-primary)] transition-all px-5 py-3">
-                                    Identity_Card
+                                    Akun Saya
                                 </x-dropdown-link>
                                 <div class="h-px bg-[var(--border-color)] mx-4 my-1 opacity-50"></div>
                                 <form method="POST" action="{{ route('logout') }}">
                                     @csrf
                                     <x-dropdown-link :href="route('logout')" class="text-[10px] uppercase tracking-[0.2em] text-red-500 hover:text-white hover:bg-red-500 transition-all px-5 py-3"
                                             onclick="event.preventDefault(); this.closest('form').submit();">
-                                        Terminate_Session
+                                        Keluar
                                     </x-dropdown-link>
                                 </form>
                             </div>

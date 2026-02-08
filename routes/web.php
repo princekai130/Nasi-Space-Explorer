@@ -9,8 +9,10 @@ use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\AsteroidController;
 use App\Http\Controllers\AsteroidFavoriteController;
-use App\Http\Controllers\ExoplanetController;
 use App\Http\Controllers\SolarSystemApiController;
+use App\Http\Controllers\AdminApodController;
+use App\Http\Controllers\AdminAsteroidController;
+use App\Http\Controllers\AdminPlanetController;
 
 /*
 |--------------------------------------------------------------------------
@@ -38,8 +40,8 @@ Route::middleware('auth')->group(function () {
     // NASA APOD
     Route::get('/apod', [ApodController::class, 'index']);
 
-    // NASA Exoplanet (PLANETS VIA API – FINAL)
-    Route::get('/planets', [ExoplanetController::class, 'index']);
+    // NASA Planet 
+    Route::get('/planets', [PlanetController::class, 'userIndex']);
 
     // Articles (User)
     Route::get('/articles', [ArticleController::class, 'userIndex']);
@@ -73,12 +75,32 @@ Route::middleware('auth')->group(function () {
 |--------------------------------------------------------------------------
 */
 Route::middleware(['auth', 'isAdmin'])->group(function () {
-     Route::resource('/admin/articles', ArticleController::class);
-
     Route::get('/admin/dashboard', [DashboardController::class, 'index']);
 
-    // CRUD Lokal (Admin)
-    Route::resource('/admin/planets', PlanetController::class);
+    // PLANET ADMIN
+    Route::get('/admin/planets', [AdminPlanetController::class, 'index']);
+    Route::post('/admin/planets/fetch', [AdminPlanetController::class, 'fetch']);
+
+    Route::patch('/admin/planets/{planet}/toggle', function (\App\Models\Planet $planet) {
+    $planet->update([
+        'published' => ! $planet->published
+    ]);
+
+    return back();
 });
+
+    // APOD ADMIN
+    Route::get('/admin/apod', [AdminApodController::class, 'index']);
+    Route::post('/admin/apod/fetch', [AdminApodController::class, 'fetch']);
+
+    // ASTEROID ADMIN
+    Route::get('/admin/asteroids', [AdminAsteroidController::class, 'index']);
+    Route::post('/admin/asteroids/fetch', [AdminAsteroidController::class, 'fetch']);
+
+    // Articles
+    Route::resource('/admin/articles', ArticleController::class);
+});
+
+
 
 require __DIR__.'/auth.php';

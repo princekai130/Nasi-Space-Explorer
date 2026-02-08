@@ -30,9 +30,8 @@
         .cosmic-backdrop {
             position: fixed;
             inset: 0;
-            z-index: 1;
+            z-index: 5; /* ⬅️ penting */
             pointer-events: none;
-            overflow: hidden;
         }
 
         /* NEBULA BACKDROP */
@@ -53,21 +52,30 @@
         .cosmic-saturn {
             position: absolute;
             top: 50%;
-            left: -8%;
+            left: -12%;
             transform: translateY(-50%);
-            width: 70vw;
+            width: 75vw;
             max-width: 900px;
             opacity: 0.85;
-            filter: saturate(0.9) brightness(0.9);
-            transition: filter 0.5s ease, opacity 0.5s ease;
         }
         
         .cosmic-saturn img {
             width: 100%;
             height: auto;
+            display: block;
+            filter: brightness(0.9);
             mask-image: linear-gradient(to right, black 45%, transparent 95%);
             -webkit-mask-image: linear-gradient(to right, black 45%, transparent 95%);
         }
+
+        .dark .cosmic-saturn img {
+            filter: brightness(0.85) contrast(1.1);
+        }
+
+        .light .cosmic-saturn img {
+            filter: brightness(0.95) contrast(1.05);
+        }
+
 
         .text-outline {
             -webkit-text-stroke: 1px var(--text-muted);
@@ -95,71 +103,63 @@
         }
     </style>
 
+    <div class="cosmic-backdrop">
+        <div class="cosmic-nebula"></div>
+
+        <div class="cosmic-saturn">
+            <img src="{{ asset('images/saturn.png') }}" alt="Saturnus">
+
+
+        </div>
+    </div>
     <div class="relative text-[var(--text-main)] font-sans overflow-x-hidden transition-colors duration-500">
         
         <div class="stars-container" id="starfield"></div>
 
-        <div class="cosmic-backdrop">
-            <div class="cosmic-nebula"></div>
-
-            <div class="cosmic-saturn">
-                <img
-                    src="https://i.imgur.com/8m4Yv8q.png"
-                    alt="Saturnus"
-                    class="grayscale dark:grayscale-0"
-                >
-            </div>
-        </div>
-
         <div class="nebula-vibrant"></div>
-        
-        <div class="fixed-planet-backdrop">
-            <div class="relative w-full h-full animate-pulse-slow">
-                <div class="absolute inset-0 bg-cyan-500/10 rounded-full blur-[140px]"></div>
-                <img src="https://i.imgur.com/8m4Yv8q.png" alt="Saturn" 
-                     class="w-full h-full object-contain grayscale dark:grayscale-0 opacity-80 transition-all duration-1000"
-                     style="mask-image: linear-gradient(to right, black 45%, transparent 95%); -webkit-mask-image: linear-gradient(to right, black 45%, transparent 95%);">
-            </div>
-        </div>
 
-        <section class="relative min-h-screen flex flex-col justify-center px-8 md:px-32 z-10">
+        <section class="relative z-10 min-h-screen flex flex-col justify-center px-8 md:px-32 z-10">
             <div class="max-w-4xl space-y-10 mt-10">
                 <div class="space-y-4">
                     <h1 class="text-7xl md:text-[10rem] font-black leading-[0.8] tracking-tighter uppercase italic transition-all drop-shadow-2xl">
-                        CELESTIAL <br> <span class="text-outline">VOYAGE.</span>
+                        PENJELAJAHAN <br><span class="text-outline">KOSMIK.</span>
+
                     </h1>
                 </div>
                 
                 <p class="max-w-lg text-base md:text-xl font-light leading-relaxed text-[var(--text-muted)] tracking-wide">
-                    Explore the infinite reaches of the cosmos. <br>
-                    <span class="font-medium text-[var(--text-main)]">Our intelligence platform provides crystal-clear data transmission from the deep space network.</span>
+                    Menjelajahi batas tak berhingga dari semesta. <br>
+                    <span class="font-medium text-[var(--text-main)]">
+                    Platform intelijen kosmik yang menyajikan data jernih langsung dari jaringan luar angkasa.
+                    </span>
+
                 </p>
 
                 <div class="flex items-center gap-8 pt-4">
                     @auth
                         <a href="{{ route('dashboard') }}" class="px-12 py-5 bg-cyan-500 text-black text-[11px] font-black uppercase tracking-[0.5em] rounded-md hover:bg-white hover:scale-105 transition-all shadow-[0_0_40px_rgba(6,182,212,0.3)]">
-                            Command Unit
+                            Pusat Unit
                         </a>
                     @else
                         <a href="{{ route('login') }}" class="px-12 py-5 bg-cyan-500 text-black text-[11px] font-black uppercase tracking-[0.5em] rounded-md hover:bg-white hover:scale-105 transition-all shadow-[0_0_40px_rgba(6,182,212,0.3)]">
-                            Initialize Login
+                            Mulai Akses
                         </a>
                         <a href="{{ route('register') }}" class="text-[11px] font-bold uppercase tracking-[0.4em] text-[var(--text-muted)] hover:text-[var(--text-main)] transition-all border-b border-transparent hover:border-[var(--text-main)] pb-1">
-                            Register Unit
+                            Daftarkan Akun
                         </a>
                     @endauth
                 </div>
 
                 <div class="pt-24 opacity-30 flex items-center gap-4">
                     <div class="w-12 h-px bg-[var(--text-muted)]"></div>
-                    <span class="text-[10px] font-mono uppercase tracking-[0.8em]">Deep Space Telemetry</span>
+                    <span class="text-[10px] font-mono uppercase tracking-[0.8em]">Telemetry Luar Angkasa</span>
                 </div>
             </div>
         </section>
 
         <section id="info" class="relative z-20 max-w-7xl mx-auto px-8 py-40">
             <div class="flex items-center gap-6 mb-16">
-                <h2 class="text-4xl font-black uppercase tracking-tighter italic">Intelligence Report</h2>
+                <h2 class="text-4xl font-black uppercase tracking-tighter italic">Laporan Intellegence</h2>
                 <div class="h-px flex-1 bg-[var(--border-color)]"></div>
             </div>
             
@@ -168,35 +168,36 @@
                 <div class="md:col-span-8 glass-card rounded-[2.5rem] p-12 lg:p-16 flex flex-col justify-between">
                     <div>
                         <h2 class="text-5xl md:text-7xl font-black text-inherit mb-8 tracking-tighter uppercase italic leading-none">
-                            Unveiling <br> Cosmic Truths.
+                            Mengungkap <br> Kebenaran Kosmik.
                         </h2>
-                        <p class="text-cyan-500 font-mono text-[11px] uppercase tracking-[0.6em] mb-10">Module // 01. DATA_FUSION</p>
+                        <p class="text-cyan-500 font-mono text-[11px] uppercase tracking-[0.6em] mb-10">Module // 01. DATA_FUSI</p>
                     </div>
                     <p class="text-inherit opacity-70 leading-relaxed text-xl font-light italic max-w-xl">
-                        Aggregating live telemetry from Sector 7-G. Analyzing orbital shifts and gravitational anomalies within the outer rim.
+                        Menghimpun telemetri langsung dari sektor terdalam. Menganalisis pergeseran orbit dan anomali gravitasi di tepi tata surya.
+
                     </p>
                 </div>
 
                 <div class="md:col-span-4 flex flex-col gap-6">
                     <div class="flex-1 glass-card rounded-[2.5rem] p-10 flex flex-col justify-between italic">
                         <div class="w-8 h-8 rounded-full border border-current opacity-20 flex items-center justify-center">S</div>
-                        <span class="text-[11px] font-black uppercase tracking-[0.5em]">Secure Link</span>
+                        <span class="text-[11px] font-black uppercase tracking-[0.5em]">Koneksi Aman</span>
                     </div>
                     <div class="flex-1 bg-gradient-to-br from-cyan-600/30 to-purple-600/30 glass-card rounded-[2.5rem] p-10 flex flex-col justify-end">
-                        <h3 class="text-3xl font-black uppercase italic leading-tight tracking-tighter">Beyond the <br> Horizon.</h3>
+                        <h3 class="text-3xl font-black uppercase italic leading-tight tracking-tighter">Melampaui<br> Cakrawala.</h3>
                     </div>
                 </div>
 
                 <div class="md:col-span-4 glass-card rounded-[2.5rem] p-10 group">
-                    <h3 class="text-xl font-black uppercase italic tracking-widest mb-4">Radar NEO</h3>
-                    <p class="text-sm opacity-60 leading-relaxed">Near Earth Object tracking system with real-time impact probability calculations.</p>
+                    <h3 class="text-xl font-black uppercase italic tracking-widest mb-4">Radar Objek Dekat Bumi</h3>
+                    <p class="text-sm opacity-60 leading-relaxed">Sistem pelacakan objek dekat bumi dengan perhitungan probabilitas dampak secara real-time.</p>
                 </div>
                 <div class="md:col-span-4 glass-card rounded-[2.5rem] p-10 group">
-                    <h3 class="text-xl font-black uppercase italic tracking-widest mb-4">Chronicle Logs</h3>
-                    <p class="text-sm opacity-60 leading-relaxed">Deep-dive archival data of planetary discoveries and historic space missions.</p>
+                    <h3 class="text-xl font-black uppercase italic tracking-widest mb-4">Arsip Kronik</h3>
+                    <p class="text-sm opacity-60 leading-relaxed">Data arsip mendalam tentang penemuan planet dan misi luar angkasa bersejarah.</p>
                 </div>
                 <div class="md:col-span-4 glass-card rounded-[2.5rem] p-10 group">
-                    <h3 class="text-xl font-black uppercase italic tracking-widest mb-4">3D Orbit</h3>
+                    <h3 class="text-xl font-black uppercase italic tracking-widest mb-4">Orbit 3D</h3>
                     <p class="text-sm opacity-60 leading-relaxed">Interactive high-fidelity visualization of interplanetary trajectories.</p>
                 </div>
 

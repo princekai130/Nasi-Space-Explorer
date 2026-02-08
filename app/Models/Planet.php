@@ -7,9 +7,16 @@ use Illuminate\Database\Eloquent\Model;
 class Planet extends Model
 {
     protected $fillable = [
-    'name',
-    'description',
-    'image'
+        'name',
+        'english_name',
+        'type',
+        'gravity',
+        'radius',
+        'density',
+        'moons',
+        'image_url',
+        'published',
+        'source',
     ];
-
 }
+
