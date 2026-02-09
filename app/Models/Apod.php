@@ -9,7 +9,7 @@ class Apod extends Model
     protected $fillable = [
         'date',
         'title',
-        'image_url', // HARUS ADA
+        'image_url', 
         'media_type',
         'explanation',
         'published',

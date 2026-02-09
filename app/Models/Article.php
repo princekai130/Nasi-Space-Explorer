@@ -9,7 +9,7 @@ class Article extends Model
 {
     use HasFactory;
 
-    protected $table = 'articles'; // ⬅️ TAMBAHKAN INI (WAJIB)
+    protected $table = 'articles'; 
 
     protected $fillable = [
         'topic',

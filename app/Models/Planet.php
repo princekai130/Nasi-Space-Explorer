@@ -18,7 +18,5 @@ class Planet extends Model
         'published',
         'source',
     ];
-
-    protected $appends = ['image_url'];
 }
 

@@ -88,7 +88,7 @@ class ArticleController extends Controller
             'galaxy' => "{$topic} galaxy space",
             default => "{$topic} astronomy space"
         };
-
+        /** @var \Illuminate\Http\Client\Response $response */
         $response = Http::withHeaders([
             'Authorization' => env('PEXELS_API_KEY')
         ])->get('https://api.pexels.com/v1/search', [

@@ -13,7 +13,7 @@
                 <div class="flex items-center gap-8 bg-[var(--bg-secondary)] border border-[var(--border-color)] px-12 py-6 rounded-[2.5rem] shadow-sm backdrop-blur-md transition-colors duration-500">
                     <div class="text-right">
                         <p class="text-[9px] text-[var(--text-muted)] uppercase tracking-[0.3em] mb-1 font-bold">Artefak_Terkatalog</p>
-                        <p class="text-4xl font-black font-mono text-cyan-500 tracking-tighter">{{ $favorites->count() }}</p>
+                        <p class="text-4xl font-black font-mono text-cyan-500 tracking-tighter">{{ count($favorites) }}</p>
                     </div>
                     <div class="h-10 w-[1px] bg-[var(--border-color)]"></div>
                     <div class="text-cyan-500">
@@ -27,7 +27,7 @@
         </div>
 
         <div class="max-w-7xl mx-auto px-8 py-20 relative z-10">
-            @if($favorites->count() == 0)
+            @if(count($favorites) === 0)
                 <div class="flex flex-col items-center justify-center py-48 border-2 border-dashed border-[var(--border-color)] rounded-[3.5rem] bg-[var(--bg-secondary)] opacity-50">
                     <p class="text-[var(--text-muted)] italic tracking-[0.4em] font-light text-xs uppercase text-center leading-loose">
                         Penyimpanan orbital saat ini sedang luring.<br>Tidak ada artefak terdeteksi di sektor lokal.
@@ -45,11 +45,11 @@
                             {{-- SEKTOR 01: Visual Visual --}}
                             <div class="lg:col-span-3 h-64 lg:h-full relative overflow-hidden bg-black/20">
                                 @php
-                                    $imgQuery = $f->hazardous ? 'asteroid,danger,space' : 'asteroid,space';
+                                    $imgQuery = $f['hazardous'] ? 'asteroid,danger,space' : 'asteroid,space';
                                 @endphp
                                 <img
                                     src="https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?auto=format&fit=crop&w=800&q=80"
-                                    alt="{{ $f->name }}"
+                                    alt="$f['name']"
                                     class="w-full h-full object-cover grayscale opacity-60 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-110 transition-all duration-[2s]"
                                 >
                                 {{-- Vignette Adaptif --}}
@@ -57,7 +57,7 @@
                                 <div class="absolute inset-0 bg-gradient-to-t from-[var(--bg-secondary)] via-transparent to-transparent opacity-60"></div>
 
                                 {{-- Lencana Bahaya --}}
-                                @if($f->hazardous)
+                                @if($f['hazardous'])
                                     <div class="absolute top-6 left-6 flex items-center gap-2 px-3 py-1.5 bg-red-500 text-black rounded-full shadow-lg">
                                         <span class="w-1.5 h-1.5 rounded-full bg-black animate-pulse"></span>
                                         <span class="text-[9px] font-black uppercase tracking-widest">Berbahaya</span>
@@ -71,14 +71,14 @@
                                     <div class="flex items-center gap-4">
                                         <span class="text-[10px] font-mono text-cyan-500 font-bold">#{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
                                         <h3 class="text-3xl font-black italic tracking-tighter uppercase group-hover:text-cyan-500 transition-colors leading-none">
-                                            {{ $f->name }}
+                                            {{ $f['name'] }}
                                         </h3>
                                     </div>
-                                    <p class="text-[9px] font-mono text-[var(--text-muted)] uppercase tracking-widest opacity-60">ID_Arsip: {{ $f->id }}</p>
+                                    <p class="text-[9px] font-mono text-[var(--text-muted)] uppercase tracking-widest opacity-60">ID_Arsip: {{ $f['saved_at'] }}</p>
                                     
                                     <div class="pt-4">
-                                        <span class="px-4 py-2 rounded-xl border {{ $f->hazardous ? 'border-red-500/20 text-red-500 bg-red-500/5' : 'border-[var(--border-color)] text-[var(--text-muted)] bg-[var(--bg-primary)]' }} text-[9px] font-black uppercase tracking-[0.2em] inline-block">
-                                            {{ $f->hazardous ? 'Prioritas: Kritis' : 'Prioritas: Nominal' }}
+                                        <span class="px-4 py-2 rounded-xl border {{ $f['hazardous'] ? 'border-red-500/20 text-red-500 bg-red-500/5' : 'border-[var(--border-color)] text-[var(--text-muted)] bg-[var(--bg-primary)]' }} text-[9px] font-black uppercase tracking-[0.2em] inline-block">
+                                            {{ $f['hazardous'] ? 'Prioritas: Kritis' : 'Prioritas: Nominal' }}
                                         </span>
                                     </div>
                                 </div>
@@ -89,13 +89,13 @@
                                 <div class="space-y-1">
                                     <p class="text-[8px] uppercase tracking-widest text-[var(--text-muted)] font-black">Diameter_Arsip</p>
                                     <p class="text-xl font-black font-mono italic tracking-tighter leading-none">
-                                        {{ $f->diameter }}
+                                        {{ $f['diameter'] }}
                                     </p>
                                 </div>
                                 <div class="space-y-1">
                                     <p class="text-[8px] uppercase tracking-widest text-[var(--text-muted)] font-black">Jarak_Terdekat</p>
                                     <p class="text-xl font-black font-mono italic tracking-tighter leading-none">
-                                        {{ number_format((float)$f->miss_distance / 1000000, 2) }}
+                                        {{ number_format((float)$f['miss_distance'] / 1000000, 2) }}
                                         <span class="text-[10px] opacity-40 not-italic ml-1 font-sans">JT KM</span>
                                     </p>
                                 </div>
@@ -103,14 +103,23 @@
 
                             {{-- SEKTOR 04: Komando Pembersihan --}}
                             <div class="lg:col-span-2 p-10 lg:pr-12 flex justify-center lg:justify-end">
-                                <form action="/asteroid-favorites/{{ $f->id }}" method="POST" class="w-full lg:w-auto" onsubmit="return confirm('Inisiasi pembersihan data permanen untuk entri telemetri ini?')">
+                                <form
+                                    action="/asteroid-favorites/{{ $f['id'] }}"
+                                    method="POST"
+                                    onsubmit="return confirm('Hapus asteroid ini dari arsip?')"
+                                >
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" class="w-full group/btn flex items-center justify-center gap-3 px-8 py-5 bg-red-500/5 border border-red-500/10 text-red-500 hover:bg-red-500 hover:text-white rounded-2xl transition-all duration-300 active:scale-95 shadow-xl">
-                                        <span class="text-[10px] font-black uppercase tracking-[0.3em]">Bersihkan</span>
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
-                                            <path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                                        </svg>
+
+                                    <button
+                                        type="submit"
+                                        class="w-full group/btn flex items-center justify-center gap-3 px-8 py-5
+                                            bg-red-500/5 border border-red-500/10 text-red-500
+                                            hover:bg-red-500 hover:text-white rounded-2xl
+                                            transition-all duration-300 active:scale-95 shadow-xl">
+                                        <span class="text-[10px] font-black uppercase tracking-[0.3em]">
+                                            Hapus
+                                        </span>
                                     </button>
                                 </form>
                             </div>

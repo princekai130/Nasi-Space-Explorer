@@ -129,17 +129,17 @@
                             <div class="space-y-4">
                                 <h4 class="text-[9px] font-black uppercase tracking-[0.3em] text-[var(--text-main)]">Modules</h4>
                                 <ul class="space-y-2 text-[10px] text-[var(--text-muted)] uppercase tracking-wider">
-                                    <li><a href="/apod" class="hover:text-[var(--text-main)] transition-colors">APOD_ARCHIVE</a></li>
-                                    <li><a href="/planets" class="hover:text-[var(--text-main)] transition-colors">PLANET_LOGS</a></li>
-                                    <li><a href="/asteroids" class="hover:text-[var(--text-main)] transition-colors">RADAR_NEO</a></li>
+                                    <li><a href="/apod" class="hover:text-[var(--text-main)] transition-colors">APOD</a></li>
+                                    <li><a href="/planets" class="hover:text-[var(--text-main)] transition-colors">Planets</a></li>
+                                    <li><a href="/asteroids" class="hover:text-[var(--text-main)] transition-colors">Asteroid</a></li>
                                 </ul>
                             </div>
                             <div class="space-y-4">
                                 <h4 class="text-[9px] font-black uppercase tracking-[0.3em] text-[var(--text-main)]">Terminal</h4>
                                 <ul class="space-y-2 text-[10px] text-[var(--text-muted)] uppercase tracking-wider">
                                     <li><a href="/dashboard" class="hover:text-[var(--text-main)] transition-colors">Dashboard</a></li>
-                                    <li><a href="/favorites" class="hover:text-[var(--text-main)] transition-colors">VAULT</a></li>
-                                    <li><a href="/profile" class="hover:text-[var(--text-main)] transition-colors">IDENTITY</a></li>
+                                    <li><a href="/favorites" class="hover:text-[var(--text-main)] transition-colors">Favorite APOD</a></li>
+                                    <li><a href="/profile" class="hover:text-[var(--text-main)] transition-colors">Profile</a></li>
                                 </ul>
                             </div>
                             <div class="space-y-4 col-span-2">

@@ -45,7 +45,6 @@
                             <div class="px-4 py-2 border-b border-[var(--border-color)] bg-[var(--bg-primary)]/50">
                                 <span class="text-[8px] font-black text-cyan-500 uppercase tracking-widest">Panel Admin</span>
                             </div>
-                            <a href="/admin/dashboard" class="block px-5 py-3.5 text-[9px] uppercase tracking-[0.3em] text-[var(--text-muted)] hover:bg-[var(--text-main)] hover:text-[var(--bg-primary)] transition-all">Dashboard Admin</a>
                             <a href="/admin/planets" class="block px-5 py-3.5 text-[9px] uppercase tracking-[0.3em] text-[var(--text-muted)] hover:bg-[var(--text-main)] hover:text-[var(--bg-primary)] transition-all"> Kelola Planet</a>
                             <a href="/admin/articles" class="block px-5 py-3.5 text-[9px] uppercase tracking-[0.3em] text-[var(--text-muted)] hover:bg-[var(--text-main)] hover:text-[var(--bg-primary)] transition-all">Kelola Artikel</a>
                             <a href="/admin/apod" class="block px-5 py-3.5 text-[9px] uppercase tracking-[0.3em] text-[var(--text-muted)] hover:bg-[var(--text-main)] hover:text-[var(--bg-primary)] transition-all">Kelola APOD</a>
@@ -97,7 +96,7 @@
                                     <p class="text-[11px] font-bold text-[var(--text-main)] truncate italic">{{ Auth::user()->email }}</p>
                                 </div>
                                 <x-dropdown-link :href="route('profile.edit')" class="text-[10px] uppercase tracking-[0.2em] text-[var(--text-muted)] hover:text-cyan-500 hover:bg-[var(--bg-primary)] transition-all px-5 py-3">
-                                    Akun Saya
+                                    Profile
                                 </x-dropdown-link>
                                 <div class="h-px bg-[var(--border-color)] mx-4 my-1 opacity-50"></div>
                                 <form method="POST" action="{{ route('logout') }}">
@@ -112,8 +111,8 @@
                     </x-dropdown>
                 @else
                     <div class="flex items-center gap-8">
-                        <a href="{{ route('login') }}" class="text-[9px] font-black uppercase tracking-[0.4em] text-[var(--text-muted)] hover:text-cyan-500 transition-all">Login</a>
-                        <a href="{{ route('register') }}" class="px-7 py-2.5 bg-[var(--text-main)] text-[var(--bg-primary)] rounded-full text-[9px] font-black uppercase tracking-[0.4em] hover:bg-cyan-500 hover:text-black transition-all shadow-lg active:scale-95">Register</a>
+                        <a href="{{ route('login') }}" class="text-[9px] font-black uppercase tracking-[0.4em] text-[var(--text-muted)] hover:text-cyan-500 transition-all">Masuk</a>
+                        <a href="{{ route('register') }}" class="px-7 py-2.5 bg-[var(--text-main)] text-[var(--bg-primary)] rounded-full text-[9px] font-black uppercase tracking-[0.4em] hover:bg-cyan-500 hover:text-black transition-all shadow-lg active:scale-95">Buat Akun</a>
                     </div>
                 @endauth
             </div>

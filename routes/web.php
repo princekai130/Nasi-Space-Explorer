@@ -13,6 +13,8 @@ use App\Http\Controllers\SolarSystemApiController;
 use App\Http\Controllers\AdminApodController;
 use App\Http\Controllers\AdminAsteroidController;
 use App\Http\Controllers\AdminPlanetController;
+use App\Http\Controllers\ApodFavoriteController;
+use Illuminate\Support\Facades\Storage;
 
 /*
 |--------------------------------------------------------------------------
@@ -53,7 +55,8 @@ Route::middleware('auth')->group(function () {
     // Favorites APOD
     Route::get('/favorites', [FavoriteController::class, 'index']);
     Route::post('/favorites', [FavoriteController::class, 'store']);
-    Route::delete('/favorites/{id}', [FavoriteController::class, 'destroy']);
+    // Route::delete('/favorites/{id}', [FavoriteController::class, 'destroy']);
+    Route::delete('/favorites/{index}', [FavoriteController::class, 'destroy']);
 
     // Asteroids
     Route::get('/asteroids', [AsteroidController::class, 'index']);
@@ -69,6 +72,9 @@ Route::middleware('auth')->group(function () {
     // Solar System API - Planet Details
     Route::get('/api/planet/{name}', [SolarSystemApiController::class, 'planet'])
     ->middleware('auth');
+
+    // Favorite APOD via JSON Storage
+    Route::post('/favorites/json', [ApodFavoriteController::class, 'store']);
 
 });
 
@@ -103,7 +109,5 @@ Route::middleware(['auth', 'isAdmin'])->group(function () {
     // Articles
     Route::resource('/admin/articles', ArticleController::class);
 });
-
-
 
 require __DIR__.'/auth.php';

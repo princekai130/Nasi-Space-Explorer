@@ -72,7 +72,7 @@
                             </a>
                             <div class="h-[1px] bg-[var(--bg-primary)] opacity-10"></div>
                             <a href="/solar-system" class="group flex items-center justify-between transition-all">
-                                <span class="text-lg font-black italic tracking-tighter uppercase group-hover:translate-x-2 transition-transform">Luncurkan_3D</span>
+                                <span class="text-lg font-black italic tracking-tighter uppercase group-hover:translate-x-2 transition-transform">Orbit 3D</span>
                                 <svg class="w-5 h-5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17 8l4 4m0 0l-4 4m4-4H3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                             </a>
                             <a href="/asteroids" class="group flex items-center justify-between">
@@ -91,7 +91,7 @@
 
                             <a href="/favorites" class="group flex items-center justify-between">
                                 <span class="text-lg font-black italic uppercase">
-                                    Berkas Favorit
+                                    Favorit APOD
                                 </span>
                                 →
                             </a>

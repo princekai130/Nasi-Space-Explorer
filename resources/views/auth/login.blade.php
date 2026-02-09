@@ -37,9 +37,8 @@
         <div class="relative z-10 w-full max-w-[480px] animate-fade-in-up">
             
             <div class="text-center mb-10 space-y-3">
-                <h4 class="text-[10px] font-black uppercase tracking-[0.8em] text-cyan-500">Secure_Access_Point</h4>
                 <h1 class="text-5xl font-black tracking-tighter uppercase italic text-[var(--text-main)]">
-                    Initiate <span class="opacity-40">Login.</span>
+                    N A <span class="opacity-40">S I</span>
                 </h1>
             </div>
 
@@ -51,7 +50,7 @@
                     @csrf
 
                     <div class="space-y-3">
-                        <label class="text-[9px] font-black uppercase tracking-[0.4em] text-[var(--text-muted)] ml-1">Access_Identification</label>
+                        <label class="text-[9px] font-black uppercase tracking-[0.4em] text-[var(--text-muted)] ml-1">Email</label>
                         <input id="email" type="email" name="email" :value="old('email')" required autofocus autocomplete="username"
                                placeholder="PROTOCOL@NASI.INTEL"
                                class="w-full input-nebula rounded-2xl px-6 py-4 text-sm font-mono tracking-wider text-[var(--text-main)] placeholder:opacity-20">
@@ -60,9 +59,9 @@
 
                     <div class="space-y-3">
                         <div class="flex justify-between items-center ml-1">
-                            <label class="text-[9px] font-black uppercase tracking-[0.4em] text-[var(--text-muted)]">Security_Key</label>
+                            <label class="text-[9px] font-black uppercase tracking-[0.4em] text-[var(--text-muted)]">Kata Sandi</label>
                             @if (Route::has('password.request'))
-                                <a href="{{ route('password.request') }}" class="text-[8px] font-bold uppercase tracking-widest text-cyan-500 hover:text-[var(--text-main)] transition-colors">Recover?</a>
+                                <a href="{{ route('password.request') }}" class="text-[8px] font-bold uppercase tracking-widest text-cyan-500 hover:text-[var(--text-main)] transition-colors">Lupa Kata Sandi?</a>
                             @endif
                         </div>
                         <input id="password" type="password" name="password" required autocomplete="current-password"
@@ -74,14 +73,14 @@
                     <div class="flex items-center justify-between px-2">
                         <label for="remember_me" class="inline-flex items-center cursor-pointer group">
                             <input id="remember_me" type="checkbox" class="rounded-md border-[var(--border-color)] bg-[var(--bg-secondary)] text-cyan-500 focus:ring-cyan-500" name="remember">
-                            <span class="ms-3 text-[9px] font-bold uppercase tracking-widest text-[var(--text-muted)] group-hover:text-[var(--text-main)] transition-colors">Maintain_Session</span>
+                            <span class="ms-3 text-[9px] font-bold uppercase tracking-widest text-[var(--text-muted)] group-hover:text-[var(--text-main)] transition-colors">Ingatkan Saya</span>
                         </label>
                     </div>
 
                     <div class="pt-4">
                         <button type="submit" class="w-full py-5 bg-[var(--text-main)] text-[var(--bg-primary)] rounded-2xl text-[10px] font-black uppercase tracking-[0.5em] hover:bg-cyan-500 hover:text-black transition-all duration-500 shadow-xl active:scale-95 group">
                             <span class="flex items-center justify-center gap-3">
-                                Authorize_Entry
+                                Masuk
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                                     <path d="M13 10V3L4 14h7v7l9-11h-7z" />
                                 </svg>
@@ -91,9 +90,9 @@
                 </form>
 
                 <div class="mt-12 pt-8 border-t border-[var(--border-color)] text-center">
-                    <p class="text-[9px] font-bold uppercase tracking-[0.2em] text-[var(--text-muted)] mb-4">New unit detected?</p>
+                    <p class="text-[9px] font-bold uppercase tracking-[0.2em] text-[var(--text-muted)] mb-4">Belum Punya Akun?</p>
                     <a href="{{ route('register') }}" class="text-[10px] font-black uppercase tracking-[0.4em] text-[var(--text-main)] hover:text-cyan-500 transition-all border-b border-current hover:border-cyan-500 pb-1">
-                        Register_Access
+                        Buat Akun
                     </a>
                 </div>
             </div>

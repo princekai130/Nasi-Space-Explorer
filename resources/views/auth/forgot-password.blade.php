@@ -37,9 +37,8 @@
         <div class="relative z-10 w-full max-w-[480px] animate-fade-in-up">
             
             <div class="text-center mb-10 space-y-3">
-                <h4 class="text-[10px] font-black uppercase tracking-[0.8em] text-cyan-500">Access_Recovery_Protocol</h4>
                 <h1 class="text-5xl font-black tracking-tighter uppercase italic text-[var(--text-main)]">
-                    Forgot <span class="opacity-40">Access.</span>
+                    N A <span class="opacity-40">S I</span>
                 </h1>
             </div>
 
@@ -55,9 +54,9 @@
                     @csrf
 
                     <div class="space-y-3">
-                        <label class="text-[9px] font-black uppercase tracking-[0.4em] text-[var(--text-muted)] ml-1">Registered_Identity_Link</label>
+                        <label class="text-[9px] font-black uppercase tracking-[0.4em] text-[var(--text-muted)] ml-1">Masukkan Alamat Email Anda</label>
                         <input id="email" type="email" name="email" :value="old('email')" required autofocus
-                               placeholder="IDENTITY@NASI.INTEL"
+                               placeholder="Contoh: ...@Nasi.com"
                                class="w-full input-nebula rounded-2xl px-6 py-4 text-sm font-mono tracking-wider text-[var(--text-main)] placeholder:opacity-20">
                         <x-input-error :messages="$errors->get('email')" class="mt-2 text-[10px] font-mono text-red-500 uppercase tracking-tighter" />
                     </div>
@@ -65,7 +64,7 @@
                     <div class="pt-4 space-y-6">
                         <button type="submit" class="w-full py-5 bg-[var(--text-main)] text-[var(--bg-primary)] rounded-2xl text-[10px] font-black uppercase tracking-[0.5em] hover:bg-cyan-500 hover:text-black transition-all duration-500 shadow-xl active:scale-95 group">
                             <span class="flex items-center justify-center gap-3">
-                                Dispatch_Recovery_Link
+                                Kirim
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                                     <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                                 </svg>
@@ -74,7 +73,7 @@
 
                         <div class="text-center">
                             <a href="{{ route('login') }}" class="text-[9px] font-black uppercase tracking-[0.4em] text-[var(--text-muted)] hover:text-cyan-500 transition-all">
-                                ← Return_to_Terminal
+                                ← Kembali
                             </a>
                         </div>
                     </div>

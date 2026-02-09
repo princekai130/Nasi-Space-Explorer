@@ -37,9 +37,8 @@
         <div class="relative z-10 w-full max-w-[520px] animate-fade-in-up">
             
             <div class="text-center mb-10 space-y-3">
-                <h4 class="text-[10px] font-black uppercase tracking-[0.8em] text-cyan-500">System_Onboarding_Protocol</h4>
                 <h1 class="text-5xl font-black tracking-tighter uppercase italic text-[var(--text-main)]">
-                    Register <span class="opacity-40">Unit.</span>
+                    N A <span class="opacity-40">S I</span>
                 </h1>
             </div>
 
@@ -49,33 +48,29 @@
                     @csrf
 
                     <div class="space-y-3">
-                        <label class="text-[9px] font-black uppercase tracking-[0.4em] text-[var(--text-muted)] ml-1">Personnel_Full_Name</label>
+                        <label class="text-[9px] font-black uppercase tracking-[0.4em] text-[var(--text-muted)] ml-1">Nama Lengkap</label>
                         <input id="name" type="text" name="name" :value="old('name')" required autofocus autocomplete="name"
-                               placeholder="COMMANDER NAME"
                                class="w-full input-nebula rounded-2xl px-6 py-4 text-sm font-bold uppercase tracking-widest text-[var(--text-main)] placeholder:opacity-10">
                         <x-input-error :messages="$errors->get('name')" class="mt-2 text-[10px] font-mono text-red-500 uppercase" />
                     </div>
 
                     <div class="space-y-3">
-                        <label class="text-[9px] font-black uppercase tracking-[0.4em] text-[var(--text-muted)] ml-1">Digital_Identity_Link</label>
+                        <label class="text-[9px] font-black uppercase tracking-[0.4em] text-[var(--text-muted)] ml-1">Email</label>
                         <input id="email" type="email" name="email" :value="old('email')" required autocomplete="username"
-                               placeholder="IDENTITY@NASI.INTEL"
                                class="w-full input-nebula rounded-2xl px-6 py-4 text-sm font-mono tracking-wider text-[var(--text-main)] placeholder:opacity-20">
                         <x-input-error :messages="$errors->get('email')" class="mt-2 text-[10px] font-mono text-red-500 uppercase" />
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div class="space-y-3">
-                            <label class="text-[9px] font-black uppercase tracking-[0.4em] text-[var(--text-muted)] ml-1">Access_Key</label>
+                            <label class="text-[9px] font-black uppercase tracking-[0.4em] text-[var(--text-muted)] ml-1">Buat Password</label>
                             <input id="password" type="password" name="password" required autocomplete="new-password"
-                                   placeholder="••••••••"
                                    class="w-full input-nebula rounded-2xl px-6 py-4 text-sm tracking-widest text-[var(--text-main)] placeholder:opacity-20">
                         </div>
 
                         <div class="space-y-3">
-                            <label class="text-[9px] font-black uppercase tracking-[0.4em] text-[var(--text-muted)] ml-1">Verify_Key</label>
+                            <label class="text-[9px] font-black uppercase tracking-[0.4em] text-[var(--text-muted)] ml-1">Konfirmasi Password</label>
                             <input id="password_confirmation" type="password" name="password_confirmation" required autocomplete="new-password"
-                                   placeholder="••••••••"
                                    class="w-full input-nebula rounded-2xl px-6 py-4 text-sm tracking-widest text-[var(--text-main)] placeholder:opacity-20">
                         </div>
                     </div>
@@ -87,7 +82,7 @@
                     <div class="pt-6">
                         <button type="submit" class="w-full py-5 bg-[var(--text-main)] text-[var(--bg-primary)] rounded-2xl text-[10px] font-black uppercase tracking-[0.5em] hover:bg-cyan-500 hover:text-black transition-all duration-500 shadow-xl active:scale-95 group">
                             <span class="flex items-center justify-center gap-3">
-                                Initialize_Identity
+                                Buat Akun
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transition-transform group-hover:rotate-12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                                     <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                                 </svg>
@@ -97,9 +92,9 @@
                 </form>
 
                 <div class="mt-12 pt-8 border-t border-[var(--border-color)] text-center">
-                    <p class="text-[9px] font-bold uppercase tracking-[0.2em] text-[var(--text-muted)] mb-4">Unit already registered?</p>
+                    <p class="text-[9px] font-bold uppercase tracking-[0.2em] text-[var(--text-muted)] mb-4">Sudah Punya Akun?</p>
                     <a href="{{ route('login') }}" class="text-[10px] font-black uppercase tracking-[0.4em] text-[var(--text-main)] hover:text-cyan-500 transition-all border-b border-current hover:border-cyan-500 pb-1">
-                        Access_Terminal
+                        Kembali
                     </a>
                 </div>
             </div>

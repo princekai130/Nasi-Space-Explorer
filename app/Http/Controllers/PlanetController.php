@@ -4,7 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Models\Planet;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Http\Client\Response;
+
 
 class PlanetController extends Controller
 {
@@ -29,10 +31,11 @@ class PlanetController extends Controller
 
     public function show(Planet $planet)
     {
-        // Ambil data tambahan dari API (opsional tapi keren)
+        // Ambil data tambahan dari API 
         $apiPlanet = null;
 
         try {
+            /** @var \Illuminate\Http\Client\Response $response */
             $response = Http::withHeaders([
                 'Authorization' => 'Bearer ' . config('services.solar.key'),
             ])->get("https://api.le-systeme-solaire.net/rest/bodies/{$planet->name}");
@@ -41,7 +44,6 @@ class PlanetController extends Controller
                 $apiPlanet = $response->json();
             }
         } catch (\Exception $e) {
-            // biarkan kosong kalau gagal
         }
 
         return view('planets.show', [

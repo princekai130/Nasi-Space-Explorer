@@ -80,7 +80,7 @@
                     </div>
 
                     {{-- Action Form --}}
-                    <form action="/favorites" method="POST" class="pt-8">
+                    <form action="/favorites/json" method="POST" class="pt-8">
                         @csrf
                         <input type="hidden" name="title" value="{{ $apod->title }}">
                         <input type="hidden" name="image_url" value="{{ $apod->image_url }}">

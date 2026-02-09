@@ -2,35 +2,80 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\AsteroidFavorite;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 
 class AsteroidFavoriteController extends Controller
 {
     public function index()
     {
-        $favorites = AsteroidFavorite::where('user_id', Auth::id())->get();
+        $path = 'json/asteroid_favorites.json';
+
+        $favorites = [];
+
+        if (Storage::disk('private')->exists($path)) {
+            $favorites = json_decode(
+                Storage::disk('private')->get($path),
+                true
+            );
+        }
+
         return view('asteroids.favorites', compact('favorites'));
     }
 
-
     public function store(Request $request)
     {
-        AsteroidFavorite::create([
-            'user_id' => Auth::id(),
-            'name' => $request->name,
-            'diameter' => $request->diameter,
-            'miss_distance' => $request->miss_distance,
-            'hazardous' => $request->hazardous
-        ]);
+        $path = 'json/asteroid_favorites.json';
 
-        return back()->with('success','Asteroid saved!');
+        $favorites = [];
+
+        if (Storage::disk('private')->exists($path)) {
+            $favorites = json_decode(
+                Storage::disk('private')->get($path),
+                true
+            );
+        }
+
+        $favorites[] = [
+            'id'            => uniqid(), 
+            'name'          => $request->name,
+            'diameter'      => $request->diameter,
+            'miss_distance' => $request->miss_distance,
+            'hazardous'     => (bool) $request->hazardous,
+            'saved_at'      => now()->toDateTimeString(),
+        ];
+
+        Storage::disk('private')->put(
+            $path,
+            json_encode($favorites, JSON_PRETTY_PRINT)
+        );
+
+        return back()->with('success', 'Asteroid berhasil diarsipkan');
     }
 
     public function destroy($id)
     {
-        AsteroidFavorite::findOrFail($id)->delete();
-        return back()->with('success','Deleted!');
+        $path = 'json/asteroid_favorites.json';
+
+        if (!Storage::disk('private')->exists($path)) {
+            return back();
+        }
+
+        $favorites = json_decode(
+            Storage::disk('private')->get($path),
+            true
+        );
+
+        // hapus berdasarkan id
+        $favorites = array_values(array_filter($favorites, function ($item) use ($id) {
+            return $item['id'] !== $id;
+        }));
+
+        Storage::disk('private')->put(
+            $path,
+            json_encode($favorites, JSON_PRETTY_PRINT)
+        );
+
+        return back()->with('success', 'Asteroid berhasil dihapus');
     }
 }

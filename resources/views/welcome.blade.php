@@ -109,7 +109,6 @@
         <div class="cosmic-saturn">
             <img src="{{ asset('images/saturn.png') }}" alt="Saturnus">
 
-
         </div>
     </div>
     <div class="relative text-[var(--text-main)] font-sans overflow-x-hidden transition-colors duration-500">
@@ -138,7 +137,7 @@
                 <div class="flex items-center gap-8 pt-4">
                     @auth
                         <a href="{{ route('dashboard') }}" class="px-12 py-5 bg-cyan-500 text-black text-[11px] font-black uppercase tracking-[0.5em] rounded-md hover:bg-white hover:scale-105 transition-all shadow-[0_0_40px_rgba(6,182,212,0.3)]">
-                            Pusat Unit
+                            Dashboard
                         </a>
                     @else
                         <a href="{{ route('login') }}" class="px-12 py-5 bg-cyan-500 text-black text-[11px] font-black uppercase tracking-[0.5em] rounded-md hover:bg-white hover:scale-105 transition-all shadow-[0_0_40px_rgba(6,182,212,0.3)]">

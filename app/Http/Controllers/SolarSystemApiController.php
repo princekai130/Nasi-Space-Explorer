@@ -23,7 +23,6 @@ class SolarSystemApiController extends Controller
 
         $bodies = $response->json()['bodies'] ?? [];
 
-        // cari planet yang benar
         foreach ($bodies as $body) {
             if (
                 isset($body['englishName']) &&

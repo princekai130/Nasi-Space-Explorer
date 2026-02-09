@@ -16,6 +16,7 @@ class AdminPlanetController extends Controller
 
     public function fetch()
     {
+        /** @var \Illuminate\Http\Client\Response $response */
         $response = Http::withHeaders([
                 'Authorization' => 'Bearer ' . env('SOLAR_SYSTEM_API_KEY'),
                 'Accept'        => 'application/json',

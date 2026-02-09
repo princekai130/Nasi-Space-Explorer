@@ -22,7 +22,7 @@ class AdminApodController extends Controller
 
         $date = $request->date;
 
-        // ❗ CEK DUPLIKAT
+        // CEK DUPLIKAT
         if (Apod::where('date', $date)->exists()) {
             return back()->with('error', 'APOD tanggal ini sudah ada di database.');
         }
